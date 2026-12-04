@@ -3,7 +3,7 @@
 const CONFIG = {
   brandName: 'HBWellness',
   tagline: 'Wellness that pays.',
-  waNumber: '260979603741',
+  waNumber: '260971764384',
   siteUrl: 'https://wellness-a3c.pages.dev',
   colors: {
     primary: '#174b3b',

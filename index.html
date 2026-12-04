@@ -1381,76 +1381,29 @@ body.reduced-data .wall-row.row-3 { display: none; }
      ═══════════════════════════════════════════════════════════════════ -->
 <section class="section" id="join">
   <div class="container">
-    <div class="cta-block" style="margin-top:0;">
-      <h2>Ready to start?</h2>
-      <p>Fill this in and we'll reach out on WhatsApp within 1–2 business days.</p>
-    </div>
-    <div class="join-wrap" id="join-form-wrap">
-      <form id="join-form" novalidate>
-        <div class="field">
-          <label class="label" for="join-name">Your name <span class="req">*</span></label>
-          <input class="input" type="text" id="join-name" name="name" autocomplete="name" required>
-          <div class="err-msg" id="join-name-err"></div>
+    <div class="join-wrap hb-agent-wrap" id="join-form-wrap">
+      <div class="hb-agent-intro">
+        <span class="hero-eyebrow"><span class="dot"></span> Your next opportunity starts here</span>
+        <h2 class="section-title">Become an HBWellness Agent or Partner</h2>
+        <p>Would you like to earn by selling wellness products and fragrances, or grow a team of your own? HBWellness welcomes motivated people who want to learn, sell and build something meaningful.</p>
+        <div class="hb-agent-benefits">
+          <div><i class="fas fa-store"></i><span><strong>Become an agent</strong> — introduce products to customers and earn from your sales.</span></div>
+          <div><i class="fas fa-people-group"></i><span><strong>Become a partner</strong> — build and support a team while growing your own business.</span></div>
+          <div><i class="fas fa-graduation-cap"></i><span><strong>Get guidance</strong> — speak directly with the owner about products, training and how to begin.</span></div>
         </div>
-        <div class="field">
-          <label class="label" for="join-phone">Phone / WhatsApp <span class="req">*</span></label>
-          <input class="input" type="tel" id="join-phone" name="phone" autocomplete="tel" placeholder="+260 97 000 0000" required>
-          <div class="hint">We reply on WhatsApp. Use the number you actually use.</div>
-          <div class="err-msg" id="join-phone-err"></div>
-        </div>
-        <div class="field">
-          <label class="label" for="join-email">Email <span class="muted" style="font-weight:400;">(optional)</span></label>
-          <input class="input" type="email" id="join-email" name="email" autocomplete="email">
-          <div class="err-msg" id="join-email-err"></div>
-        </div>
-        <div class="field">
-          <label class="label" for="join-interest">What are you interested in? <span class="req">*</span></label>
-          <select class="select" id="join-interest" required>
-            <option value="">— Choose one —</option>
-            <option value="selling">Selling products myself</option>
-            <option value="team">Building a team of agents</option>
-            <option value="training">Learning the business (training first)</option>
-            <option value="all">All of it — the full opportunity</option>
-          </select>
-          <div class="err-msg" id="join-interest-err"></div>
-        </div>
-        <div class="field">
-          <label class="label" for="join-heard">How did you hear about us? <span class="muted" style="font-weight:400;">(optional)</span></label>
-          <select class="select" id="join-heard">
-            <option value="">— Skip this —</option>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="friend">A friend or family member</option>
-            <option value="facebook">Facebook</option>
-            <option value="tiktok">TikTok</option>
-            <option value="instagram">Instagram</option>
-            <option value="event">An event</option>
-            <option value="other">Somewhere else</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="label" for="join-message">Tell us about yourself <span class="req">*</span></label>
-          <textarea class="textarea" id="join-message" name="message" required minlength="10" placeholder="What you do now, why you're interested, and what you'd like to achieve."></textarea>
-          <div class="err-msg" id="join-message-err"></div>
-        </div>
-        <button class="btn btn-green btn-full btn-lg" type="submit" id="join-submit">
-          <i class="fas fa-paper-plane" aria-hidden="true"></i>
-          Send my application
-        </button>
-        <p class="hint mt-2 text-center" style="margin-bottom:0;">
-          By submitting, you agree to be contacted by HBWellness on WhatsApp or phone.
-        </p>
-      </form>
-    </div>
-    <div class="join-wrap" id="join-success" style="display:none;">
-      <div class="join-success">
-        <div class="check"><i class="fas fa-check" aria-hidden="true"></i></div>
-        <h3>Application received.</h3>
-        <p class="muted">We'll reach out on WhatsApp within 1–2 business days.</p>
-        <a class="btn btn-whatsapp btn-lg mt-2" id="join-success-wa" href="#" target="_blank" rel="noopener">
-          <i class="fab fa-whatsapp" aria-hidden="true"></i>
-          Message us now
-        </a>
+        <p class="hb-agent-note">Complete the short details and WhatsApp will open with your message ready. Review it and press Send to contact the owner.</p>
       </div>
+      <form id="join-form" class="hb-agent-form" novalidate>
+        <h3>Let’s get to know you</h3>
+        <div class="field"><label class="label" for="join-name">Your full name <span class="req">*</span></label><input class="input" type="text" id="join-name" autocomplete="name" placeholder="Enter your name" required><div class="err-msg" id="join-name-err"></div></div>
+        <div class="field"><label class="label" for="join-phone">Your WhatsApp number <span class="req">*</span></label><input class="input" type="tel" id="join-phone" autocomplete="tel" placeholder="+260 97 000 0000" required><div class="err-msg" id="join-phone-err"></div></div>
+        <div class="field"><label class="label" for="join-email">Email <span class="muted">(optional)</span></label><input class="input" type="email" id="join-email" autocomplete="email" placeholder="you@example.com"><div class="err-msg" id="join-email-err"></div></div>
+        <div class="field"><label class="label" for="join-interest">How would you like to get involved? <span class="req">*</span></label><select class="select" id="join-interest" required><option value="">Choose an option</option><option value="Become an HBWellness sales agent">Become an agent and sell products</option><option value="Become an HBWellness business partner">Become a partner and build a team</option><option value="Learn more before deciding">I would like to learn more first</option></select><div class="err-msg" id="join-interest-err"></div></div>
+        <div class="field"><label class="label" for="join-heard">Your town or location <span class="muted">(optional)</span></label><input class="input" type="text" id="join-heard" placeholder="e.g. Lusaka"></div>
+        <div class="field"><label class="label" for="join-message">Anything you’d like us to know? <span class="muted">(optional)</span></label><textarea class="textarea" id="join-message" placeholder="Tell us about your interest or ask a question."></textarea></div>
+        <button class="btn btn-green btn-full btn-lg" type="submit" id="join-submit"><i class="fab fa-whatsapp" aria-hidden="true"></i> Continue to WhatsApp</button>
+        <p class="hint mt-2 text-center" style="margin-bottom:0;">Your details are placed in a WhatsApp message. Nothing is submitted or stored on this website.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -1566,652 +1519,54 @@ body.reduced-data .wall-row.row-3 { display: none; }
 <script>
 (function () {
   'use strict';
-
-  const $ = (id) => document.getElementById(id);
-  const on = (el, ev, fn) => el && el.addEventListener(ev, fn);
-  const show = (el) => { if (el) el.style.display = ''; };
-  const hide = (el) => { if (el) el.style.display = 'none'; };
-
-  let LINKS = [];
-  let CONTENT = {};
-  let GROUP_URL = '';
-  let WA_NUMBER = CONFIG.waNumber;
-  let PHONE_NUMBER = '';
-  let EMAIL_ADDR = '';
-
-  (async function boot() {
-    try {
-      const [settings, links, allContent] = await Promise.all([
-        getSiteSettings(),
-        getLinks(),
-        getContent(),
-      ]);
-
-      if (settings) {
-        if (settings.brand_name) CONFIG.brandName = settings.brand_name;
-        if (settings.tagline) CONFIG.tagline = settings.tagline;
-        if (settings.wa_number) CONFIG.waNumber = settings.wa_number;
-      }
-      WA_NUMBER = String(CONFIG.waNumber || '').replace(/\D/g, '');
-
-      LINKS = links || [];
-      GROUP_URL = await getGroupInviteUrl(LINKS);
-
-      CONTENT = {};
-      (allContent || []).forEach(row => {
-        const s = row.section || 'misc';
-        if (!CONTENT[s]) CONTENT[s] = [];
-        CONTENT[s].push(row);
-      });
-
-      const phoneLink = LINKS.find(l => l.key === 'phone');
-      const emailLink = LINKS.find(l => l.key === 'email');
-      PHONE_NUMBER = phoneLink ? phoneLink.value : '';
-      EMAIL_ADDR = emailLink ? emailLink.value : '';
-
-      applyBranding();
-      renderHero();
-      renderTeam();
-      renderTrainingVideo();
-      renderProducts();
-      renderSteps();
-      renderTestimonials();
-      renderFaq();
-      renderContact();
-      wireJoinForm();
-      wireLeadModal();
-      wireNav();
-      wireMobileCTA();
-      wireFloatingWhatsApp();
-    } catch (e) {
-      applyBranding();
-      renderContact();
-      wireJoinForm();
-      wireLeadModal();
-      wireNav();
-      wireMobileCTA();
-      wireFloatingWhatsApp();
-      toast('Could not load latest content.');
-    }
-  })();
-
+  const $ = id => document.getElementById(id);
+  const WA_NUMBER = String(CONFIG.waNumber || '260979603741').replace(/\D/g, '');
   function applyBranding() {
-    document.title = `${CONFIG.brandName} — Build a real business selling herbs and perfumes`;
-    ['nav-brand-name', 'menu-brand-name', 'footer-brand', 'footer-brand-2'].forEach(id => {
-      const el = $(id);
-      if (el) el.textContent = CONFIG.brandName;
-    });
-    const tagEl = $('footer-tagline');
-    if (tagEl) tagEl.textContent = CONFIG.tagline;
-    const yearEl = $('footer-year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-    const navCta = $('nav-cta');
-    if (navCta) navCta.href = '#join';
-
-    const footerWa = $('footer-wa');
-    if (footerWa) footerWa.href = waLink(WA_NUMBER, `Hi ${CONFIG.brandName}!`);
-
-    const menuWa = $('menu-wa');
-    if (menuWa) menuWa.href = waLink(WA_NUMBER, `Hi ${CONFIG.brandName}, I saw your site.`);
-
-    const logoUrl = (CONFIG.settings && CONFIG.settings.logo_url) || '';
-    if (logoUrl) {
-      document.querySelectorAll('.nav-logo').forEach(el => {
-        el.innerHTML = `<img src="${esc(logoUrl)}" alt="${esc(CONFIG.brandName)}" style="width:100%;height:100%;object-fit:contain;border-radius:8px;">`;
-      });
-    }
-    if (CONFIG.settings && CONFIG.settings.city) {
-      const c = $('footer-city');
-      if (c) c.textContent = CONFIG.settings.city;
-    }
+    document.title = 'HBWellness — Wellness, opportunity and growth';
+    ['nav-brand-name','menu-brand-name','footer-brand','footer-brand-2'].forEach(id => { const el=$(id); if(el) el.textContent=CONFIG.brandName; });
+    const year=$('footer-year'); if(year) year.textContent=new Date().getFullYear();
+    const tagline=$('footer-tagline'); if(tagline) tagline.textContent=CONFIG.tagline;
+    const links=[['footer-wa','Hello HBWellness, I would like to know more about your products and partner opportunity.'],['menu-wa','Hello HBWellness, I saw your website and would like to know more.'],['fab-wa','Hello HBWellness, I would like to know more.']];
+    links.forEach(([id,msg])=>{const el=$(id);if(el)el.href=waLink(WA_NUMBER,msg);});
   }
-
-  function wireNav() {
-    const drawer = $('menu-drawer');
-    const toggle = $('menu-toggle');
-    const close = $('menu-close');
-
-    on(toggle, 'click', () => {
-      drawer.classList.add('open');
-      toggle.setAttribute('aria-expanded', 'true');
-    });
-    on(close, 'click', () => {
-      drawer.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    });
-    drawer && drawer.addEventListener('click', (e) => {
-      if (e.target.id === 'menu-drawer') {
-        drawer.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-    document.querySelectorAll('[data-menu-link]').forEach(a => {
-      on(a, 'click', () => {
-        drawer.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    const nav = $('nav');
-    const onScroll = () => {
-      if (window.scrollY > 10) nav.classList.add('scrolled');
-      else nav.classList.remove('scrolled');
-      updateActiveLink();
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+  function wireNavigation() {
+    const drawer=$('menu-drawer'),toggle=$('menu-toggle'),close=$('menu-close');
+    if(toggle&&drawer)toggle.addEventListener('click',()=>{drawer.classList.add('open');toggle.setAttribute('aria-expanded','true');});
+    if(close&&drawer)close.addEventListener('click',()=>{drawer.classList.remove('open');toggle.setAttribute('aria-expanded','false');});
+    drawer?.addEventListener('click',e=>{if(e.target.id==='menu-drawer'){drawer.classList.remove('open');toggle?.setAttribute('aria-expanded','false');}});
+    document.querySelectorAll('[data-menu-link]').forEach(a=>a.addEventListener('click',()=>{drawer?.classList.remove('open');toggle?.setAttribute('aria-expanded','false');}));
+    const nav=$('nav');const scroll=()=>{if(nav)nav.classList.toggle('scrolled',window.scrollY>10);};window.addEventListener('scroll',scroll,{passive:true});scroll();
   }
-
-  function updateActiveLink() {
-    const sections = ['opportunity', 'training', 'team', 'faq', 'contact'];
-    const links = document.querySelectorAll('#nav-links a[data-nav]');
-    let current = '';
-    sections.forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= 120 && rect.bottom > 120) current = id;
-    });
-    links.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('data-nav') === current);
-    });
-  }
-
-  function wireMobileCTA() {
-    const cta = $('mobile-cta');
-    on(window, 'scroll', () => {
-      if (window.scrollY > 500) cta.classList.add('visible');
-      else cta.classList.remove('visible');
-    }, { passive: true });
-  }
-
-  function wireFloatingWhatsApp() {
-    const fab = $('fab-wa');
-    if (!fab) return;
-    fab.href = waLink(WA_NUMBER, `Hi ${CONFIG.brandName}, I'd like to know more.`);
-    on(fab, 'click', () => trackClick('whatsapp_fab'));
-  }
-
-  function renderHero() {
-    const s = CONFIG.settings || {};
-    const h1 = $('hero-headline');
-    const headline = s.hero_headline || 'Build a real business selling herbs and perfumes.';
-    if (h1) {
-      const words = String(headline).trim().split(/\s+/);
-      if (words.length > 3) {
-        const last = words.splice(-2).join(' ');
-        h1.innerHTML = `${esc(words.join(' '))} <span class="accent">${esc(last)}</span>`;
-      } else {
-        h1.textContent = headline;
-      }
-    }
-    if (s.hero_sub) {
-      const subEl = $('hero-sub');
-      if (subEl) subEl.textContent = s.hero_sub;
-    }
-
-    renderHeroWall();
-
-    on($('hero-watch'), 'click', () => trackClick('hero_watch'));
-  }
-
-  // Renders 3 rows of scrolling image tiles behind the hero.
-  // Uses images from content.section = 'hero' OR 'image'.
-  function renderHeroWall() {
-    const wall = $('hero-wall');
-    if (!wall) return;
-
-    const heroImages = (CONTENT.hero || []).filter(r => r.media_url && r.media_type !== 'video');
-    const galleryImages = (CONTENT.image || []).filter(r => r.media_url && r.media_type !== 'video');
-    let images = [...heroImages, ...galleryImages]
-      .map(r => r.media_url)
-      .filter(Boolean);
-
-    images = Array.from(new Set(images));
-
-    const reducedMotion = window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const slowConn = navigator.connection &&
-      /(^|2g$)/.test(navigator.connection.effectiveType || '');
-    const isReduced = reducedMotion || slowConn;
-    if (isReduced) document.body.classList.add('reduced-data');
-
-    if (!images.length) {
-      wall.innerHTML = '';
-      return;
-    }
-
-    const tilesPerRow = Math.max(6, Math.ceil(window.innerWidth / 220) + 2);
-    const rowCount = isReduced ? 1 : 3;
-
-    function buildRow(seedOffset) {
-      const tiles = [];
-      for (let i = 0; i < tilesPerRow; i++) {
-        const url = images[(i + seedOffset) % images.length];
-        tiles.push(`<div class="wall-tile"><img src="${esc(url)}" alt="" loading="lazy"></div>`);
-      }
-      return tiles.join('') + tiles.join('');
-    }
-
-    const rowHtml = [];
-    for (let r = 0; r < rowCount; r++) {
-      const seed = r * Math.max(1, Math.floor(images.length / rowCount));
-      rowHtml.push(`<div class="wall-row row-${r + 1}">${buildRow(seed)}</div>`);
-    }
-    wall.innerHTML = rowHtml.join('');
-  }
-
-  function renderTeam() {
-    const rows = CONTENT.team || [];
-    if (!rows.length) return;
-    const scroll = $('team-scroll');
-    if (!scroll) return;
-    scroll.innerHTML = rows.map(r => {
-      const title = r.title || '';
-      const [name, role] = title.split('|').map(s => (s || '').trim());
-      const bio = r.body || '';
-      const initials = (name || 'HC').split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-      const photo = (r.media_type === 'image' && r.media_url)
-        ? `<img src="${esc(r.media_url)}" alt="${esc(name)}">`
-        : `<div class="initials">${esc(initials)}</div>`;
-      return `<button class="team-card" type="button" data-name="${esc(name)}" data-role="${esc(role)}" data-bio="${esc(bio)}">
-        <div class="photo">${photo}</div>
-        <div class="info">
-          <div class="name">${esc(name || 'Team member')}</div>
-          <div class="role">${esc(role || '')}</div>
-          <div class="bio-preview">${esc(bio || '')}</div>
-        </div>
-      </button>`;
-    }).join('');
-
-    scroll.querySelectorAll('.team-card').forEach(card => {
-      on(card, 'click', () => openTeamModal(
-        card.getAttribute('data-name'),
-        card.getAttribute('data-role'),
-        card.getAttribute('data-bio')
-      ));
-    });
-  }
-
-  function openTeamModal(name, role, bio) {
-    ensureModal();
-    const modalBody = document.getElementById('modal-body');
-    const modalTitle = document.getElementById('modal-title');
-    const modal = document.getElementById('modal');
-    if (!modal || !modalBody) return;
-    modalTitle.textContent = name || 'Team member';
-    modalBody.innerHTML = `
-      <div class="field">
-        <div class="muted" style="font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;">${esc(role || '')}</div>
-      </div>
-      <p style="white-space:pre-wrap;line-height:1.6;">${esc(bio || '')}</p>
-    `;
-    modal.classList.add('open');
-  }
-
-  function renderTrainingVideo() {
-    const rows = (CONTENT.video || []).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-    const wrap = $('training-ratio');
-    if (!wrap) return;
-    const feature = rows[0];
-    if (!feature || !feature.media_url) {
-      wrap.innerHTML = `
-        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0a4d3a,#0d6b4f);display:flex;align-items:center;justify-content:center;color:rgba(250,247,240,.55);font-size:3rem;">
-          <i class="fas fa-play-circle" aria-hidden="true"></i>
-        </div>`;
-      return;
-    }
-    const embed = videoEmbed(feature.media_url);
-    const titleEl = $('training-title');
-    const descEl = $('training-desc');
-    if (feature.title && titleEl) titleEl.textContent = feature.title;
-    if (feature.body && descEl) descEl.textContent = feature.body;
-
-    if (embed.kind === 'youtube') {
-      wrap.innerHTML = `<iframe src="${esc(embed.src)}" title="${esc(feature.title || 'Training video')}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy"></iframe>`;
-    } else if (embed.kind === 'mp4') {
-      wrap.innerHTML = `<video src="${esc(embed.src)}" controls preload="metadata" playsinline></video>`;
-    } else {
-      wrap.innerHTML = `
-        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0a4d3a,#0d6b4f);display:flex;align-items:center;justify-content:center;color:rgba(250,247,240,.55);font-size:3rem;">
-          <i class="fas fa-play-circle" aria-hidden="true"></i>
-        </div>`;
-    }
-
-    const gateEnabled = CONFIG.settings && CONFIG.settings.training_gate_enabled === true;
-    if (gateEnabled) {
-      const gate = document.createElement('div');
-      gate.className = 'training-gate';
-      gate.innerHTML = `
-        <div class="play"><i class="fas fa-play" aria-hidden="true"></i></div>
-        <h3>Watch the free intro training</h3>
-        <p>6 minutes that will change how you think about business. Free — no signup required.</p>
-        <button class="unlock-btn" type="button">
-          <i class="fas fa-play" aria-hidden="true"></i> Unlock the video
-        </button>
-      `;
-      wrap.appendChild(gate);
-      on(gate, 'click', () => {
-        gate.classList.add('hidden');
-        trackClick('training_unlock');
-      });
-    }
-  }
-
-  function renderProducts() {
-    const rows = (CONTENT.product || []).slice().sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-    if (!rows.length) return;
-    const grid = $('cat-grid');
-    if (!grid) return;
-    grid.innerHTML = rows.map(p => {
-      const thumb = p.media_url
-        ? `<div class="thumb"><img src="${esc(p.media_url)}" alt="${esc(p.title || '')}" loading="lazy"></div>`
-        : `<div class="thumb"><i class="fas fa-leaf" aria-hidden="true"></i></div>`;
-      return `<div class="cat-card">
-        ${thumb}
-        <div class="body">
-          <h3>${esc(p.title || 'Category')}</h3>
-          <p>${esc(p.body || '')}</p>
-          <span class="margin"><i class="fas fa-arrow-trend-up" aria-hidden="true"></i> Learn more on WhatsApp</span>
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  function renderSteps() {
-    const rows = (CONTENT.step || []).slice().sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-    if (!rows.length) return;
-    show($('how'));
-    $('steps-grid').innerHTML = rows.map((s, i) => {
-      const num = s.sort_order && s.sort_order > 0 ? s.sort_order : (i + 1);
-      return `<div class="step-card">
-        <div class="step-num">${esc(String(num))}</div>
-        <h3>${esc(s.title || `Step ${num}`)}</h3>
-        <p>${esc(s.body || '')}</p>
-      </div>`;
-    }).join('');
-  }
-
-  function renderTestimonials() {
-    const rows = CONTENT.testimonial || [];
-    if (!rows.length) return;
-    show($('testimonials'));
-    $('testimonial-grid').innerHTML = rows.map(t => {
-      const parts = String(t.title || '').split('|').map(s => (s || '').trim());
-      const name = parts[0] || 'Partner';
-      const role = parts[1] || '';
-      const location = parts[2] || '';
-      const initials = name.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-      const avatar = (t.media_type === 'image' && t.media_url)
-        ? `<img src="${esc(t.media_url)}" alt="${esc(name)}">`
-        : esc(initials);
-      return `<div class="voice-card">
-        <div class="head">
-          <div class="avatar">${avatar}</div>
-          <div class="who">
-            <strong>${esc(name)}</strong>
-            <span>${esc(role)}${location ? ` · ${esc(location)}` : ''}</span>
-          </div>
-        </div>
-        <div class="stars">★★★★★</div>
-        <p class="quote">"${esc(t.body || '')}"</p>
-      </div>`;
-    }).join('');
-  }
-
-  function renderFaq() {
-    const rows = (CONTENT.faq || []).slice().sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-    if (!rows.length) return;
-    show($('faq'));
-    const list = $('faq-list');
-    list.innerHTML = rows.map(r => `
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false">
-          <span>${esc(r.title || 'Question')}</span>
-          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
-        </button>
-        <div class="faq-a">${esc(r.body || '').replace(/\n/g, '<br>')}</div>
-      </div>`).join('');
-    list.querySelectorAll('.faq-q').forEach(btn => {
-      on(btn, 'click', () => {
-        const item = btn.closest('.faq-item');
-        const open = item.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    });
-  }
-
-  function renderContact() {
-    const grid = $('contact-grid');
-    if (!grid) return;
-
-    const cards = [];
-    if (WA_NUMBER) {
-      cards.push(contactCard({
-        cls: 'wa', icon: 'fab fa-whatsapp',
-        title: 'Chat on WhatsApp',
-        sub: `+${WA_NUMBER}`,
-        href: waLink(WA_NUMBER, `Hi ${CONFIG.brandName}!`),
-        track: 'whatsapp', external: true,
-      }));
-    }
-    if (GROUP_URL) {
-      cards.push(contactCard({
-        cls: 'wa', icon: 'fas fa-users',
-        title: 'Join WhatsApp group',
-        sub: 'Community updates & offers',
-        href: GROUP_URL, track: 'group', external: true,
-      }));
-    }
-    if (EMAIL_ADDR) {
-      cards.push(contactCard({
-        cls: 'email', icon: 'fas fa-envelope',
-        title: 'Email us',
-        sub: EMAIL_ADDR,
-        href: mailtoLink(EMAIL_ADDR, `Enquiry from ${CONFIG.brandName} website`),
-        track: 'email', external: false,
-      }));
-    }
-    if (PHONE_NUMBER) {
-      cards.push(contactCard({
-        cls: 'call', icon: 'fas fa-phone',
-        title: 'Call us',
-        sub: PHONE_NUMBER,
-        href: telLink(PHONE_NUMBER), track: 'phone', external: false,
-      }));
-    }
-    LINKS.filter(l => ['facebook', 'tiktok', 'instagram', 'twitter', 'youtube'].includes(l.key)).forEach(l => {
-      cards.push(contactCard({
-        cls: '', icon: socialIcon(l.icon || l.key),
-        title: l.label || l.key,
-        sub: l.value,
-        href: l.value, track: l.key, external: true,
-      }));
-    });
-
-    if (!cards.length) {
-      grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">
-        <div class="empty-icon"><i class="fas fa-address-book" aria-hidden="true"></i></div>
-        <p>Contact details coming soon.</p>
-      </div>`;
-      return;
-    }
-    grid.innerHTML = cards.join('');
-    grid.querySelectorAll('[data-track]').forEach(el => {
-      on(el, 'click', () => trackClick(el.getAttribute('data-track')));
-    });
-  }
-
-  function contactCard({ cls, icon, title, sub, href, track, external }) {
-    const target = external ? ' target="_blank" rel="noopener"' : '';
-    return `<a class="contact-card ${esc(cls || '')}" href="${esc(href)}" data-track="${esc(track || '')}"${target}>
-      <span class="ic"><i class="${esc(icon)}" aria-hidden="true"></i></span>
-      <span class="txt"><strong>${esc(title)}</strong><small>${esc(sub || '')}</small></span>
-    </a>`;
-  }
-
-  function socialIcon(k) {
-    const key = String(k || '').toLowerCase();
-    if (key.includes('facebook')) return 'fab fa-facebook-f';
-    if (key.includes('tiktok')) return 'fab fa-tiktok';
-    if (key.includes('instagram')) return 'fab fa-instagram';
-    if (key.includes('twitter') || key === 'x') return 'fab fa-x-twitter';
-    if (key.includes('youtube')) return 'fab fa-youtube';
-    if (key.includes('linkedin')) return 'fab fa-linkedin';
-    return 'fas fa-link';
-  }
-
   function wireJoinForm() {
-    const form = $('join-form');
-    if (!form) return;
-
-    const successWa = $('join-success-wa');
-    if (successWa) {
-      successWa.href = waLink(WA_NUMBER, `Hi ${CONFIG.brandName}, I just sent my application.`);
-    }
-
-    on(form, 'submit', async (e) => {
+    const form=$('join-form');if(!form)return;
+    form.addEventListener("submit",e=>{
       e.preventDefault();
-      const name = $('join-name').value.trim();
-      const phone = $('join-phone').value.trim();
-      const email = $('join-email').value.trim();
-      const interest = $('join-interest').value;
-      const heard = $('join-heard').value;
-      const message = $('join-message').value.trim();
-
-      clearJoinErrors();
-      if (!name) return joinErr('join-name', 'Please tell us your name.');
-      if (!phone) return joinErr('join-phone', 'Please add a phone number.');
-      if (!isPhoneZambia(phone)) return joinErr('join-phone', 'That phone number looks too short.');
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return joinErr('join-email', 'That email looks invalid.');
-      if (!interest) return joinErr('join-interest', 'Please choose what you’re interested in.');
-      if (!message || message.length < 10) return joinErr('join-message', 'Please write at least a sentence.');
-
-      if (!rateLimit('join-form', 60)) {
-        toast('Please wait a minute before submitting again.');
-        return;
-      }
-
-      const btn = $('join-submit');
-      setLoading(btn, true, 'Sending…');
-      try {
-        const composed = [
-          message,
-          interest ? `\n— Interest: ${interest}` : '',
-          heard ? `\n— Heard via: ${heard}` : '',
-        ].join('');
-        await submitForm({
-          form_type: 'join',
-          name, phone,
-          email: email || null,
-          message: composed,
-        });
-        hide($('join-form-wrap'));
-        show($('join-success'));
-        toast('Application sent. Thank you!');
-        trackClick('join_submit');
-      } catch (err) {
-        toast(err.message || 'Could not send. Please try again.');
-        setLoading(btn, false);
-      }
+      const name=$('join-name').value.trim(),phone=$('join-phone').value.trim(),email=$('join-email').value.trim(),interest=$('join-interest').value,location=$('join-heard').value.trim(),note=$('join-message').value.trim();
+      ['join-name','join-phone','join-email','join-interest'].forEach(id=>{const err=$(id+'-err');if(err)err.textContent='';});
+      if(!name){$('join-name-err').textContent='Please enter your name.';$('join-name').focus();return;}
+      if(!phone||!isPhoneZambia(phone)){$('join-phone-err').textContent='Please enter a valid WhatsApp number.';$('join-phone').focus();return;}
+      if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('join-email-err').textContent='Please check your email address.';$('join-email').focus();return;}
+      if(!interest){$('join-interest-err').textContent='Please choose how you would like to get involved.';$('join-interest').focus();return;}
+      const message=['Hello HBWellness! I am interested in joining your team.','','Name: '+name,'My WhatsApp number: '+phone,'Email: '+(email||'Not provided'),'Interested in: '+interest,'Location: '+(location||'Not provided'),'Message: '+(note||'I would like to know the next steps.')].join('\n');
+      window.location.href=waLink(WA_NUMBER,message);
     });
   }
-
-  function joinErr(id, msg) {
-    const err = document.getElementById(id + '-err');
-    if (err) err.textContent = msg;
-    const input = document.getElementById(id);
-    if (input) {
-      input.focus();
-      input.style.borderColor = 'var(--red)';
-    }
-  }
-  function clearJoinErrors() {
-    ['join-name', 'join-phone', 'join-email', 'join-interest', 'join-message'].forEach(id => {
-      const err = document.getElementById(id + '-err');
-      if (err) err.textContent = '';
-      const input = document.getElementById(id);
-      if (input) input.style.borderColor = '';
+  function wireTrainingRequest() {
+    const modal=$('lead-modal'),form=$('lead-form');
+    const open=()=>{if(modal){modal.classList.add('open');$('lead-form-wrap').style.display='';$('lead-success').style.display='none';$('lead-name')?.focus();}};
+    const close=()=>modal?.classList.remove('open');
+    $('training-series-btn')?.addEventListener('click',open);$('lead-close')?.addEventListener('click',close);
+    modal?.addEventListener('click',e=>{if(e.target.id==='lead-modal')close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+    form?.addEventListener("submit",e=>{e.preventDefault();
+      const name=$('lead-name').value.trim(),phone=$('lead-phone').value.trim(),interest=$('lead-interest').value;
+      $('lead-name-err').textContent='';$('lead-phone-err').textContent='';
+      if(!name){$('lead-name-err').textContent='Please enter your name.';return;}
+      if(!isPhoneZambia(phone)){$('lead-phone-err').textContent='Please enter a valid WhatsApp number.';return;}
+      window.location.href=waLink(WA_NUMBER,'Hello HBWellness! My name is '+name+'. My WhatsApp number is '+phone+'. I am interested in '+interest+'. Please share the introduction and product information.');
     });
   }
-
-  function wireLeadModal() {
-    const modal = $('lead-modal');
-    const form = $('lead-form');
-    const formWrap = $('lead-form-wrap');
-    const success = $('lead-success');
-
-    const openModal = () => {
-      modal.classList.add('open');
-      formWrap.style.display = '';
-      success.style.display = 'none';
-      setTimeout(() => $('lead-name').focus(), 80);
-    };
-    const closeModal = () => modal.classList.remove('open');
-
-    on($('training-series-btn'), 'click', openModal);
-    on($('lead-close'), 'click', closeModal);
-    on(modal, 'click', (e) => { if (e.target.id === 'lead-modal') closeModal(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-    });
-
-    on(form, 'submit', async (e) => {
-      e.preventDefault();
-      const name = $('lead-name').value.trim();
-      const phone = $('lead-phone').value.trim();
-      const interest = $('lead-interest').value;
-
-      ['lead-name-err', 'lead-phone-err'].forEach(id => { const el = $(id); if (el) el.textContent = ''; });
-      if (!name) { $('lead-name-err').textContent = 'Please enter your name.'; $('lead-name').focus(); return; }
-      if (!phone) { $('lead-phone-err').textContent = 'Please enter your WhatsApp number.'; $('lead-phone').focus(); return; }
-      if (!isPhoneZambia(phone)) { $('lead-phone-err').textContent = 'That number looks too short.'; $('lead-phone').focus(); return; }
-
-      const btn = $('lead-submit');
-      setLoading(btn, true, 'Sending…');
-      try {
-        await submitForm({
-          form_type: 'training_lead',
-          name, phone,
-          message: `Training series request. Interest: ${interest}`,
-        });
-        const waMsg = `Hi ${CONFIG.brandName}! I'm ${name}. I'm interested in: ${interest}. Please send me the full training series and catalog.`;
-        const waBtn = $('lead-wa-btn');
-        if (waBtn) waBtn.href = waLink(WA_NUMBER, waMsg);
-        formWrap.style.display = 'none';
-        success.style.display = '';
-        trackClick('training_lead');
-        setLoading(btn, false);
-      } catch (err) {
-        toast(err.message || 'Could not send. Please try again.');
-        setLoading(btn, false);
-      }
-    });
-  }
-
-  function ensureModal() {
-    if (document.getElementById('modal')) return;
-    const modal = document.createElement('div');
-    modal.id = 'modal';
-    modal.className = 'modal-overlay';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.innerHTML = `
-      <div class="modal-box">
-        <div class="modal-hdr">
-          <span id="modal-title">Detail</span>
-          <button class="modal-close" id="modal-close" type="button" aria-label="Close">
-            <i class="fas fa-xmark" aria-hidden="true"></i>
-          </button>
-        </div>
-        <div class="modal-body" id="modal-body"></div>
-      </div>`;
-    document.body.appendChild(modal);
-    document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => { if (e.target.id === 'modal') modal.classList.remove('open'); });
-  }
-
+  function wireMobileCTA(){const cta=$('mobile-cta');window.addEventListener('scroll',()=>cta?.classList.toggle('visible',window.scrollY>500),{passive:true});}
+  applyBranding();wireNavigation();wireJoinForm();wireTrainingRequest();wireMobileCTA();
 })();
 </script>
 </body>

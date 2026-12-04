@@ -1,0 +1,9 @@
+# Deployment and package metadata — not public website assets
+wrangler.jsonc
+package.json
+package-lock.json
+.gitignore
+.assetsignore
+.git/**
+.wrangler/**
+node_modules/**

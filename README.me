@@ -17,12 +17,13 @@ The repository is ready for the Cloudflare resources below, but these resources 
 
 1. Create the D1 database: run npx wrangler d1 create hbwellness-store.
 2. Apply the schema: npx wrangler d1 execute hbwellness-store --remote --file=migrations/0001_store.sql.
-3. In Cloudflare Pages > wellness-a3c > Settings > Functions > D1 database bindings, add a binding named DB and select hbwellness-store.
-4. In Pages > Settings > Variables and Secrets, add ADMIN_PASSWORD and SESSION_SECRET. Use a long, unique random value for SESSION_SECRET.
-5. Redeploy the latest main branch.
+3. Create an R2 bucket named hbwellness-media.
+4. In Cloudflare Pages > wellness-a3c > Settings > Functions, bind D1 variable DB to hbwellness-store and R2 variable MEDIA to hbwellness-media.
+5. In Pages > Settings > Variables and Secrets, add ADMIN_PASSWORD and SESSION_SECRET. Use a long, unique random value for SESSION_SECRET.
+6. Redeploy the latest main branch.
 
 ## Add products
-Open /admin.html after the database binding and secrets are active. Add each real product with its name, category, exact price, stock quantity, description and public HTTPS image URL. The catalogue is empty until real inventory is entered; no sample prices or stock have been fabricated.
+Open /admin.html after the database binding and secrets are active. Add each real product with its name, category, exact price, stock quantity, description and a product image. JPG, PNG and WebP images up to 5 MB can be uploaded directly in Store Manager. The catalogue is empty until real inventory is entered; no sample prices or stock have been fabricated.
 
 ## Order flow
 The customer selects products, enters their full name, phone, email and delivery location, then submits checkout. The order and customer record are saved in D1 first. The browser then opens a prefilled WhatsApp message to +260 971 764 384 with the order number, contact details, product names, quantities, prices and product links. The customer still has to press Send in WhatsApp.

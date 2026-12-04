@@ -2,26 +2,37 @@
 
 Mobile-first online store hosted on Cloudflare Pages.
 
-## Store features
-- Product catalogue, search and category filters
+## Included
+- Public product catalogue with search and category filters
+- Individual product pages with Open Graph metadata for WhatsApp previews
 - Shopping bag and checkout
 - Customer name, phone, email and delivery location captured at checkout
-- Order and customer records stored in Cloudflare D1 before WhatsApp opens
+- Order and customer records saved in Cloudflare D1 before WhatsApp opens
 - WhatsApp order summary to +260 971 764 384
-- Product share pages with Open Graph product title, description, price and image
-- Private store manager at /admin.html for products, orders and customers
+- Private Store Manager at /admin.html
+- Product add, edit and archive; order status management; customer list
 
-## Required Cloudflare configuration
-1. Create a D1 database named hbwellness-store.
-2. Apply migrations/0001_store.sql to that database.
-3. In Cloudflare Pages > wellness-a3c > Settings > Functions > D1 database bindings, bind variable DB to hbwellness-store.
-4. Add Pages environment secrets ADMIN_PASSWORD and SESSION_SECRET. Use a long random value for SESSION_SECRET.
-5. Deploy main.
+## One-time Cloudflare setup
+The repository is ready for the Cloudflare resources below, but these resources must be created and connected in the HBWellness Cloudflare account.
 
-The catalogue starts empty intentionally. Add the real product names, prices, descriptions, images and stock through Store Manager. No sample inventory or prices have been invented.
+1. Create the D1 database: run npx wrangler d1 create hbwellness-store.
+2. Apply the schema: npx wrangler d1 execute hbwellness-store --remote --file=migrations/0001_store.sql.
+3. In Cloudflare Pages > wellness-a3c > Settings > Functions > D1 database bindings, add a binding named DB and select hbwellness-store.
+4. In Pages > Settings > Variables and Secrets, add ADMIN_PASSWORD and SESSION_SECRET. Use a long, unique random value for SESSION_SECRET.
+5. Redeploy the latest main branch.
 
-Orders are saved as pending before WhatsApp opens. The customer must still press Send in WhatsApp. A saved pending order may exist even if the customer does not send the WhatsApp message; confirm the order with the customer before fulfilment.
+## Add products
+Open /admin.html after the database binding and secrets are active. Add each real product with its name, category, exact price, stock quantity, description and public HTTPS image URL. The catalogue is empty until real inventory is entered; no sample prices or stock have been fabricated.
 
-WhatsApp link previews use each product page's Open Graph metadata. WhatsApp may cache previews. Customer records are matched by phone number.
+## Order flow
+The customer selects products, enters their full name, phone, email and delivery location, then submits checkout. The order and customer record are saved in D1 first. The browser then opens a prefilled WhatsApp message to +260 971 764 384 with the order number, contact details, product names, quantities, prices and product links. The customer still has to press Send in WhatsApp.
+
+Orders are initially pending and appear in Store Manager. Inventory is reserved at checkout; cancelling an order restores its quantities. Confirm each order with the customer before fulfilment.
+
+## WhatsApp product previews
+Each product link opens a public product page with Open Graph title, description, price and image metadata. Use publicly accessible HTTPS image URLs. WhatsApp may cache a preview after first fetching it; allow time for refreshes after changing an image.
+
+## Customer privacy
+Customer contact information is private and visible only through the authenticated Store Manager. The public privacy notice is at /privacy.html. Customer records are matched by phone number, allowing future orders to build one customer history.
 
 No Supabase integration is used.

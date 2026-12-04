@@ -1,10 +1,10 @@
 {
-  "name": "herbs-co",
+  "name": "hbwellness",
   "private": true,
   "version": "1.0.0",
-  "description": "Herbs-Co static website",
+  "description": "HBWellness website",
   "scripts": {
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler pages deploy . --project-name=wellness"
   },
   "devDependencies": {
     "wrangler": "4.171.0"

@@ -1,0 +1,12 @@
+{
+  "name": "herbs-co",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Herbs-Co static website",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

@@ -1,0 +1,2 @@
+import {json,isAdmin} from '../../_lib.js';
+export async function onRequestGet({request,env}){if(!await isAdmin(request,env))return json({error:'Sign in required.'},401);const r=await env.DB.prepare("SELECT c.id,c.full_name,c.phone,c.email,c.location,c.created_at,COUNT(o.id) AS order_count,COALESCE(SUM(o.subtotal),0) AS lifetime_value,MAX(o.created_at) AS last_order FROM customers c LEFT JOIN orders o ON o.customer_id=c.id GROUP BY c.id ORDER BY last_order DESC,c.created_at DESC LIMIT 1000").all();return json({customers:r.results||[]})}

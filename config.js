@@ -1,5 +1,5 @@
 /* ============================================================================
-   Herbs-Co — config.js
+   HBWellness — config.js
    Shared utilities for the public landing page and admin CMS.
    Plain JS. No frameworks. No build step.
 
@@ -17,10 +17,10 @@
 const SB_URL = 'https://brrgwkgfvzwebcgxwzca.supabase.co';
 const SB_KEY = 'sb_publishable_zTmYB-DyadCMbnRTdcLu1g_aHL5Cw5m';
 const CONFIG = {
-  brandName: 'Herbs-Co',
+  brandName: 'HBWellness',
   tagline:   'Wellness that pays.',
   waNumber:  '260979603741',
-  siteUrl:   'https://herbs-co.vercel.app',
+  siteUrl:   'https://wellness.pages.dev',
   colors: {
     primary: '#0a4d3a',
     accent:  '#d4a017',

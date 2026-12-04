@@ -1,11 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hbwelness",
+  "name": "wellness",
   "compatibility_date": "2026-12-04",
-  "observability": {
-    "enabled": true
-  },
-  "assets": {
-    "directory": "."
-  }
+  "pages_build_output_dir": "."
 }

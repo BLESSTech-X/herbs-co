@@ -1,12 +1,16 @@
-# Herbs-Co — Landing Page CMS
+# HBWellness
 
-A small, content-managed landing page for **Herbs-Co**, a Zambian herbal wellness and perfume business.
+Static, mobile-first HBWellness website hosted on Cloudflare Pages.
 
-- **Public site** (`index.html`) — hero, videos, gallery, about, products, steps, testimonials, FAQ, join form, contact links. Everything is driven by Supabase.
-- **Admin CMS** (`admin.html`) — one logged-in admin edits all content, links, settings, and views submissions and analytics. No code changes needed.
+## Current setup
+- Public website is static HTML, CSS and JavaScript.
+- Agent and partner enquiries open WhatsApp with the visitor's details pre-filled.
+- The visitor reviews and sends the message directly to the owner.
+- No Supabase SDK, URL, API key, authentication, database, or storage integration is used by this website.
+- The former Supabase-powered admin CMS has been retired.
 
-Built with plain HTML, CSS, and JavaScript. No frameworks. No build step. Deploys to Vercel.
+## Deployment
+Cloudflare Pages project: wellness-a3c
+Production URL: https://wellness-a3c.pages.dev
 
----
-
-## 1. File structure
+The WhatsApp contact number is configured in `config.js`.

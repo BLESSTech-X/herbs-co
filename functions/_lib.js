@@ -1,0 +1,6 @@
+const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store',...headers}});
+const clean=(v,max=500)=>String(v??'').trim().slice(0,max);
+const slugify=s=>clean(s,120).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+async function sign(value,secret){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(value))))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function isAdmin(request,env){const token=(request.headers.get('Cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('hbw_admin='))?.slice(10);if(!token||!env.SESSION_SECRET)return false;const [payload,sig]=token.split('.');if(!payload||!sig)return false;try{if(await sign(payload,env.SESSION_SECRET)!==sig)return false;const data=JSON.parse(atob(payload.replace(/-/g,'+').replace(/_/g,'/')));return data.exp>Date.now()}catch{return false}}
+export {json,clean,slugify,isAdmin,sign};

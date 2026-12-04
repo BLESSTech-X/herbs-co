@@ -1,12 +1,1 @@
-{
-  "name": "hbwellness",
-  "private": true,
-  "version": "1.0.0",
-  "description": "HBWellness website",
-  "scripts": {
-    "deploy": "wrangler pages deploy . --project-name=wellness"
-  },
-  "devDependencies": {
-    "wrangler": "4.171.0"
-  }
-}
+{"name":"hbwellness-store","private":true,"version":"2.0.0","description":"HBWellness ecommerce storefront and order management","scripts":{"deploy":"wrangler pages deploy . --project-name=wellness-a3c"},"devDependencies":{"wrangler":"4.171.0"}}

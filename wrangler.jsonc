@@ -10,7 +10,8 @@
     {
       "binding": "DB",
       "database_name": "wellness",
-      "database_id": "4f86670e-0edd-4065-b36b-7e1bf52549d7"
+      "database_id": "4f86670e-0edd-4065-b36b-7e1bf52549d7",
+      "migrations_dir": "migrations"
     }
   ]
 }

@@ -25,3 +25,26 @@
 /* Discreet owner access in the public footer */
 .owner-access{width:25px;height:25px;display:inline-grid;place-items:center;border:1px solid #dfe4dc;border-radius:50%;font:700 8px 'DM Sans',sans-serif;letter-spacing:-.04em;color:#9ba69d;background:#fff;opacity:.72;transition:.2s}
 .owner-access:hover{opacity:1;border-color:#c6a16a;color:#123c31}
+
+/* Clear homepage section boundaries and scroll position tracker */
+.section-tracker{position:sticky;top:80px;z-index:19;display:flex;align-items:center;justify-content:center;gap:24px;min-height:54px;padding:0 7vw;background:rgba(255,255,255,.96);border-bottom:1px solid #e8ebe4;box-shadow:0 5px 18px rgba(18,60,49,.045);backdrop-filter:blur(12px)}
+.tracker-label{font-size:9px;letter-spacing:.18em;font-weight:800;color:#a17d4d;white-space:nowrap}
+.tracker-links{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,38px);min-width:0}
+.tracker-links a{position:relative;display:inline-flex;align-items:center;min-height:54px;color:#7b877f;font-size:11px;font-weight:700;white-space:nowrap;transition:color .2s}
+.tracker-links a:after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--gold);transform:scaleX(0);transform-origin:center;transition:transform .2s}
+.tracker-links a:hover,.tracker-links a[aria-current="location"]{color:var(--pine)}
+.tracker-links a[aria-current="location"]:after{transform:scaleX(1)}
+.tracker-position{font-size:9px;letter-spacing:.12em;font-weight:800;color:#a17d4d;white-space:nowrap;font-variant-numeric:tabular-nums}
+main>section{scroll-margin-top:146px;position:relative}
+.hero{scroll-margin-top:146px}
+.shop-section,.steps-section,.faq-section{background:#fff}
+.shop-section{border-bottom:1px solid #edf0e9}
+.editorial{border-top:1px solid #e5e9df;border-bottom:1px solid #e5e9df}
+.steps-section{border-top:1px solid #edf0e9}
+.last-call{scroll-margin-top:146px}
+.benefit-strip{background:#fff}
+.gallery-section{border-top:1px solid #e5e9df;border-bottom:1px solid #e5e9df}
+.owner-section{border-top:1px solid #e5e9df;border-bottom:1px solid #e5e9df}
+.faq-section{border-top:1px solid #e5e9df;border-bottom:1px solid #e5e9df}
+@media(max-width:900px){.section-tracker{top:70px;padding:0 18px;gap:14px}.tracker-label{display:none}.tracker-links{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:22px}.tracker-links::-webkit-scrollbar{display:none}.tracker-position{margin-left:auto}}
+@media(max-width:620px){.section-tracker{min-height:48px;top:70px;padding:0 15px;gap:10px}.tracker-links{gap:20px}.tracker-links a{min-height:48px;font-size:10px}.tracker-position{font-size:8px}main>section{scroll-margin-top:124px}}

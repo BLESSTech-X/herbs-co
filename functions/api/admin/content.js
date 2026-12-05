@@ -52,7 +52,7 @@ export async function onRequestPut({request,env}) {
   let body;
   try { body = await request.json(); } catch { return json({error:'Invalid JSON request.'},400); }
   const path = FILES[body?.file];
-  if (!path || !body.content || typeof body.content !== 'object' || Array.isArray(body.content)) return json({error:'Invalid content payload.'},400);
+  if (!path || !body.content || typeof body.content !== 'object' || Array.isArray(body.content) || !/^[a-f0-9]{40}$/i.test(String(body.sha || ''))) return json({error:'Invalid content payload. Reload the file and try again.'},400);
   const raw = JSON.stringify(body.content,null,2) + '\n';
   if (raw.length > 500000) return json({error:'This content file is too large to save.'},413);
   try {
@@ -61,17 +61,16 @@ export async function onRequestPut({request,env}) {
     if (body.file === 'settings' && typeof parsed.business_name !== 'string') return json({error:'Business settings are incomplete.'},400);
     if (body.file === 'gallery' && !Array.isArray(parsed.images)) return json({error:'Gallery must contain an images list.'},400);
     if (body.file === 'faqs' && !Array.isArray(parsed.faqs)) return json({error:'FAQs must contain a questions list.'},400);
-    const current = await github(path + '?ref=main',env.GITHUB_CONTENT_TOKEN);
     const saved = await github(path,env.GITHUB_CONTENT_TOKEN,{
       method:'PUT',
       body:JSON.stringify({
         message:'Update ' + body.file + ' from HBWellness Command Centre',
         content:encodeBase64(raw),
-        sha:current.sha,
+        sha:body.sha,
         branch:'main'
       })
     });
-    return json({ok:true,commit:saved.commit?.sha || null});
+    return json({ok:true,commit:saved.commit?.sha || null,sha:saved.content?.sha || null});
   } catch (error) {
     const message = String(error.message || error);
     return json({error:message.includes('does not match') ? 'The content changed elsewhere. Reload it and try again.' : 'Could not save content: ' + message},502);

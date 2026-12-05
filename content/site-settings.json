@@ -1,7 +1,7 @@
 {
   "business_name": "HBWellness",
-  "tagline": "WELLNESS & LIFESTYLE",
-  "logo": "",
+  "tagline": "WELLNESS THAT PAYS",
+  "logo": "/uploads/3a542798-d225-400e-afa5-6b496bad6029-1000339675.jpg",
   "meta_title": "HBWellness | Shop wellness, beauty & fragrance",
   "meta_description": "Shop HBWellness herbal wellness products, perfumes and curated bundles. Order online and get delivery across Zambia.",
   "announcement": {
@@ -26,8 +26,8 @@
     "heading": "Good choices.",
     "highlight": "Delivered to you.",
     "description": "Discover wellness essentials, fragrances and thoughtful finds — all in one place. Shop from wherever you are and let us help with the rest.",
-    "background_image": "",
-    "feature_image": "",
+    "background_image": "/uploads/6850247e-dc38-4cf0-8021-b9a63884d3e5-1000339770.jpg",
+    "feature_image": "/uploads/4e19c24c-55bb-4b9f-9172-f64bcb703c98-1000339681.jpg",
     "button_text": "Explore the store",
     "button_link": "#shop"
   },
@@ -35,12 +35,12 @@
     "eyebrow": "THE HBWELLNESS EXPERIENCE",
     "heading": "More than a product. A thoughtful experience.",
     "description": "We make it easier to discover products you love, ask questions before you buy, and get personal support from our team.",
-    "image": ""
+    "image": "/uploads/c6fa06c9-16ca-4117-9612-7aa2bf32e1e4-1000339680.jpg"
   },
   "owner": {
     "name": "",
     "role": "Founder, HBWellness",
-    "photo": "",
+    "photo": "/uploads/d7dffaf9-0510-46e4-9c41-81e21f57da8f-1000339691.jpg",
     "bio": "",
     "welcome": ""
   },

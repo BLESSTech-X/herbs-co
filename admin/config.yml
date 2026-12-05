@@ -1,0 +1,37 @@
+backend:
+  name: github
+  repo: BLESSTech-X/herbs-co
+  branch: main
+  base_url: https://wellness-a3c.pages.dev
+  auth_endpoint: auth
+
+media_folder: "uploads/products"
+public_folder: "/uploads/products"
+
+publish_mode: simple
+locale: en
+
+collections:
+  - name: "catalogue"
+    label: "Product catalogue"
+    files:
+      - name: "products"
+        label: "Products"
+        file: "content/products.json"
+        format: "json"
+        fields:
+          - label: "Products"
+            name: "products"
+            widget: "list"
+            summary: "{{fields.name}} — ZMW {{fields.price}}"
+            fields:
+              - { label: "Product name", name: "name", widget: "string" }
+              - { label: "URL slug", name: "slug", widget: "string", hint: "Use lowercase words separated by hyphens." }
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Price (ZMW)", name: "price", widget: "number", value_type: "float", min: 0 }
+              - { label: "Stock quantity", name: "stock_quantity", widget: "number", value_type: "int", min: 0 }
+              - { label: "Product image", name: "image", widget: "image", required: false }
+              - { label: "Short description", name: "short_description", widget: "text" }
+              - { label: "Full description", name: "description", widget: "text" }
+              - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false }
+              - { label: "Published", name: "active", widget: "boolean", default: true }

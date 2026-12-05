@@ -13,7 +13,7 @@ async function load(){
   document.querySelectorAll('.brand').forEach(b=>{const mark=b.querySelector('.brand-mark'),name=b.querySelector('span:last-child');if(mark&&s.logo)mark.innerHTML=image(s.logo,s.business_name||'Logo');if(name){const small=name.querySelector('small');name.childNodes[0].textContent=(s.business_name||'HBWellness');if(small)small.textContent=s.tagline||'WELLNESS & LIFESTYLE'}});
   set('.hero-copy .eyebrow',h.eyebrow);const heroTitle=document.querySelector('.hero-copy h1');if(heroTitle&&h.heading)heroTitle.innerHTML=esc(h.heading)+(h.highlight?'<br><em>'+esc(h.highlight)+'</em>':'');
   set('.hero-copy>p:not(.eyebrow)',h.description);
-  const hero=document.querySelector('.hero');if(hero&&h.background_image)hero.style.backgroundImage='linear-gradient(90deg,rgba(248,246,240,.96),rgba(248,246,240,.72)),url("'+h.background_image.replace(/["\\]/g,'')+'")';
+  const hero=document.querySelector('.hero');if(hero&&h.background_image)hero.style.backgroundImage='linear-gradient(90deg,rgba(243,244,236,.97),rgba(243,244,236,.84)),url("'+h.background_image.replace(/["\\]/g,'')+'")';
   const art=document.querySelector('.hero-art');if(art&&h.feature_image){art.innerHTML=image(h.feature_image,'HBWellness featured image','hero-feature-image');art.style.background='transparent'}
   const heroButton=document.querySelector('.hero-actions .button');if(heroButton){heroButton.textContent=h.button_text||'Explore the store';heroButton.href=h.button_link||'#shop'}
   set('#why .eyebrow',a.eyebrow);const aboutTitle=document.querySelector('#why h2');if(aboutTitle&&a.heading)aboutTitle.textContent=a.heading;set('#why div:last-child>p:last-child',a.description);

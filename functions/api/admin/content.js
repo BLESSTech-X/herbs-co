@@ -29,8 +29,14 @@ async function github(path, token, init = {}) {
       ...(init.headers || {})
     }
   });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.message || 'GitHub content request failed.');
+  const raw = await response.text();
+  let data = {};
+  try { data = raw ? JSON.parse(raw) : {}; } catch {}
+  if (!response.ok) {
+    const detail = data.message || (raw ? raw.slice(0,180).replace(/\s+/g,' ') : 'No response body');
+    throw new Error('GitHub returned HTTP ' + response.status + ': ' + detail);
+  }
+  if (!data || typeof data !== 'object') throw new Error('GitHub returned an unexpected response.');
   return data;
 }
 export async function onRequestGet({request,env}) {

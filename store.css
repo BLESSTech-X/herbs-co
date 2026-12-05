@@ -103,3 +103,9 @@ main>section{scroll-margin-top:146px;position:relative}
  .section-tracker .tracker-links a{min-height:48px;font-size:10px}
  .section-tracker .tracker-position{font-size:8px;padding:6px 7px}
 }
+
+
+/* Use the uploaded brand logo in the HBWellness experience feature */
+.editorial-mark{overflow:hidden;padding:22px;background:#fff;border:1px solid #e8e9e2;box-shadow:0 18px 42px rgba(18,60,49,.08)}
+.editorial-mark .editorial-logo{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+@media(max-width:620px){.editorial-mark{padding:14px}}

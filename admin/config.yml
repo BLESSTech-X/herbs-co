@@ -5,18 +5,18 @@ backend:
   base_url: https://wellness-a3c.pages.dev
   auth_endpoint: auth
 
-media_folder: "uploads/products"
-public_folder: "/uploads/products"
+media_folder: "uploads"
+public_folder: "/uploads"
 
 publish_mode: simple
 locale: en
 
 collections:
   - name: "catalogue"
-    label: "Product catalogue"
+    label: "Products"
     files:
       - name: "products"
-        label: "Products"
+        label: "Product catalogue"
         file: "content/products.json"
         format: "json"
         fields:
@@ -26,7 +26,7 @@ collections:
             summary: "{{fields.name}} — ZMW {{fields.price}}"
             fields:
               - { label: "Product name", name: "name", widget: "string" }
-              - { label: "URL slug", name: "slug", widget: "string", hint: "Use lowercase words separated by hyphens." }
+              - { label: "URL slug", name: "slug", widget: "string", hint: "Lowercase words separated by hyphens." }
               - { label: "Category", name: "category", widget: "string" }
               - { label: "Price (ZMW)", name: "price", widget: "number", value_type: "float", min: 0 }
               - { label: "Stock quantity", name: "stock_quantity", widget: "number", value_type: "int", min: 0 }
@@ -34,4 +34,120 @@ collections:
               - { label: "Short description", name: "short_description", widget: "text" }
               - { label: "Full description", name: "description", widget: "text" }
               - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false }
+              - { label: "Published", name: "active", widget: "boolean", default: true }
+
+  - name: "website"
+    label: "Website settings"
+    files:
+      - name: "general"
+        label: "Business, contact & homepage"
+        file: "content/site-settings.json"
+        format: "json"
+        fields:
+          - { label: "Business name", name: "business_name", widget: "string" }
+          - { label: "Short tagline", name: "tagline", widget: "string" }
+          - { label: "Logo / brand image", name: "logo", widget: "image", required: false }
+          - { label: "Browser tab title", name: "meta_title", widget: "string" }
+          - { label: "Search description", name: "meta_description", widget: "text" }
+          - label: "Announcement bar"
+            name: "announcement"
+            widget: "object"
+            fields:
+              - { label: "Main message", name: "message", widget: "string" }
+              - { label: "Second message", name: "secondary", widget: "string", required: false }
+              - { label: "Show announcement", name: "enabled", widget: "boolean", default: true }
+          - label: "Contact details"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "WhatsApp number (international, digits only)", name: "whatsapp", widget: "string" }
+              - { label: "Display phone number", name: "phone_display", widget: "string" }
+              - { label: "Email address", name: "email", widget: "string", required: false }
+              - { label: "Business location", name: "location", widget: "string", required: false }
+              - { label: "Opening hours", name: "hours", widget: "string", required: false }
+          - label: "Social media"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "Facebook URL", name: "facebook", widget: "string", required: false }
+              - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+              - { label: "TikTok URL", name: "tiktok", widget: "string", required: false }
+          - label: "Homepage hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow / small heading", name: "eyebrow", widget: "string" }
+              - { label: "Main heading", name: "heading", widget: "string" }
+              - { label: "Highlighted heading", name: "highlight", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Hero background / banner image", name: "background_image", widget: "image", required: false }
+              - { label: "Hero product / feature image", name: "feature_image", widget: "image", required: false }
+              - { label: "Main button text", name: "button_text", widget: "string" }
+              - { label: "Main button link", name: "button_link", widget: "string" }
+          - label: "About section"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "Small heading", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "About image", name: "image", widget: "image", required: false }
+          - label: "Owner profile"
+            name: "owner"
+            widget: "object"
+            fields:
+              - { label: "Owner name", name: "name", widget: "string", required: false }
+              - { label: "Role / title", name: "role", widget: "string", required: false }
+              - { label: "Owner portrait", name: "photo", widget: "image", required: false }
+              - { label: "Owner biography", name: "bio", widget: "text", required: false }
+              - { label: "Welcome message", name: "welcome", widget: "text", required: false }
+          - label: "Delivery information"
+            name: "delivery"
+            widget: "object"
+            fields:
+              - { label: "Section heading", name: "heading", widget: "string" }
+              - { label: "Delivery description", name: "description", widget: "text" }
+              - { label: "Delivery areas", name: "areas", widget: "string" }
+              - { label: "Delivery policy / notes", name: "policy", widget: "text" }
+          - label: "Footer"
+            name: "footer"
+            widget: "object"
+            fields:
+              - { label: "Footer message", name: "message", widget: "string" }
+              - { label: "Copyright name", name: "copyright_name", widget: "string" }
+
+  - name: "gallery"
+    label: "Website photo gallery"
+    files:
+      - name: "gallery"
+        label: "Banners & website photos"
+        file: "content/gallery.json"
+        format: "json"
+        fields:
+          - label: "Gallery images"
+            name: "images"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Image title", name: "title", widget: "string" }
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Alternative text", name: "alt", widget: "string" }
+              - { label: "Caption", name: "caption", widget: "string", required: false }
+              - { label: "Show on homepage", name: "show_on_homepage", widget: "boolean", default: true }
+
+  - name: "faqs"
+    label: "Customer help"
+    files:
+      - name: "faqs"
+        label: "Frequently asked questions"
+        file: "content/faqs.json"
+        format: "json"
+        fields:
+          - label: "Questions"
+            name: "faqs"
+            widget: "list"
+            summary: "{{fields.question}}"
+            fields:
+              - { label: "Question", name: "question", widget: "string" }
+              - { label: "Answer", name: "answer", widget: "text" }
               - { label: "Published", name: "active", widget: "boolean", default: true }

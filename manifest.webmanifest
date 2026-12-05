@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "HBWellness",
+  "short_name": "HBWellness",
+  "description": "Shop wellness, beauty and fragrance from HBWellness.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f6f0",
+  "theme_color": "#123c31",
+  "icons": [
+    {
+      "src": "/icons/hbwellness.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

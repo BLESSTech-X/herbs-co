@@ -23,6 +23,7 @@ async function github(path, token, init = {}) {
     ...init,
     headers: {
       Authorization: 'Bearer ' + token,
+      'User-Agent': 'HBWellness-Command-Centre',
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
       'Content-Type': 'application/json',

@@ -5,5 +5,12 @@
   "pages_build_output_dir": ".",
   "vars": {
     "GITHUB_CLIENT_ID": "Ov23liDuKUMUwbafsOQ6"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "wellness",
+      "database_id": "4f86670e-0edd-4065-b36b-7e1bf52549d7"
+    }
+  ]
 }

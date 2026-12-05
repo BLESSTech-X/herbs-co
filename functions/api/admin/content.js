@@ -85,7 +85,7 @@ export async function onRequestPost({request,env}) {
   const allowed = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
   const ext = allowed[body?.mime];
   if (!ext || typeof body.base64 !== 'string' || body.base64.length > 7000000) return json({error:'Choose a JPG, PNG, WebP or GIF image smaller than 5 MB.'},400);
-  const cleanName = String(body.filename || 'image').replace(/\\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,'').slice(0,50) || 'image';
+  const cleanName = String(body.filename || 'image').replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,'').slice(0,50) || 'image';
   const path = 'uploads/' + crypto.randomUUID() + '-' + cleanName + '.' + ext;
   try {
     const saved = await github(path,env.GITHUB_CONTENT_TOKEN,{

@@ -10,7 +10,9 @@ export async function onRequestGet({ request, env }) {
   url.searchParams.set("redirect_uri", SITE + "/callback");
   url.searchParams.set("scope", "repo,user");
   url.searchParams.set("state", state);
-  return Response.redirect(url.toString(), 302, {
-    headers: { "Set-Cookie": COOKIE + "=" + state + "; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600" }
-  });
+  return new Response(null, { status: 302, headers: {
+    "Location": url.toString(),
+    "Set-Cookie": COOKIE + "=" + state + "; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600",
+    "Cache-Control": "no-store"
+  }});
 }

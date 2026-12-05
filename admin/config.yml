@@ -109,6 +109,14 @@ collections:
               - { label: "Delivery description", name: "description", widget: "text" }
               - { label: "Delivery areas", name: "areas", widget: "string" }
               - { label: "Delivery policy / notes", name: "policy", widget: "text" }
+          - label: "Contact call-to-action"
+            name: "call_to_action"
+            widget: "object"
+            fields:
+              - { label: "Small heading", name: "eyebrow", widget: "string" }
+              - { label: "Main heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "WhatsApp button text", name: "button_text", widget: "string" }
           - label: "Footer"
             name: "footer"
             widget: "object"

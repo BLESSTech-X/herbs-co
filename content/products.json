@@ -1,3 +1,16 @@
 {
-  "products": []
+  "products": [
+    {
+      "name": "Bella Vitta Roll On",
+      "slug": "bella-vitta-roll-on",
+      "category": "Perfume",
+      "price": 200,
+      "stock_quantity": 1000,
+      "image": "/uploads/e79a161f-2521-498e-8a7d-2a832c5abcc6-1000339787.jpg",
+      "short_description": "Bella Vitta Roll On \nPremium High Quality perfum",
+      "description": "",
+      "featured": true,
+      "active": true
+    }
+  ]
 }

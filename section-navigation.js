@@ -13,7 +13,7 @@ function refresh(){
   let id=section.id;
   if(!id){id=section.classList.contains('gallery-section')?'gallery':section.classList.contains('owner-section')?'owner':'faq';section.id=id}
   if(!links.querySelector('[data-section-link="'+id+'"]')){
-   const a=document.createElement('a');a.href='#'+id;a.dataset.sectionLink=id;a.textContent=labels[id];links.append(a)
+   const a=document.createElement('a');a.href='#'+id;a.dataset.sectionLink=id;a.textContent=labels[id];a.style.cssText='display:inline-flex;align-items:center;min-height:54px;color:#59665f;font:700 11px Arial,sans-serif;text-decoration:none;white-space:nowrap;flex:0 0 auto';links.append(a)
   }
  });
  order.forEach(id=>{const link=links.querySelector('[data-section-link="'+id+'"]');if(link)links.append(link)});

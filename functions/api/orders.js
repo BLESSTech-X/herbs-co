@@ -3,7 +3,7 @@ export async function onRequestPost({request,env}) {
   if(!env.DB) return json({error:'Order storage is not connected yet. Please contact HBWellness on WhatsApp.'},503);
   let body; try { body=await request.json(); } catch { return json({error:'Invalid order details.'},400); }
   const c=body.customer||{},name=clean(c.name,120),phone=clean(c.phone,40),email=clean(c.email,180).toLowerCase(),location=clean(c.location,180),notes=clean(body.notes,1000),items=Array.isArray(body.items)?body.items:[];
-  if(!name||!phone||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||!location||!items.length||items.length>30) return json({error:'Please provide your name, valid phone number, email, delivery location and at least one product.'},400);
+  if(!name||!phone||!/^\S+@\S+\.\S+$/.test(email)||!location||!items.length||items.length>30) return json({error:'Please provide your name, valid phone number, email, delivery location and at least one product.'},400);
   let catalogue;
   try { const r=await env.ASSETS.fetch(new URL('/content/products.json',request.url)); if(!r.ok) throw Error(); catalogue=await r.json(); }
   catch { return json({error:'The product catalogue is temporarily unavailable.'},503); }
@@ -22,7 +22,7 @@ export async function onRequestPost({request,env}) {
     const customer=await env.DB.prepare("INSERT INTO customers(full_name,phone,email,location) VALUES(?,?,?,?) ON CONFLICT(phone) DO UPDATE SET full_name=excluded.full_name,email=excluded.email,location=excluded.location,updated_at=datetime('now') RETURNING id").bind(name,phone,email,location).first();
     const order=await env.DB.prepare('INSERT INTO orders(order_number,customer_id,subtotal,delivery_location,delivery_notes) VALUES(?,?,?,?,?) RETURNING id').bind(orderNo,customer.id,subtotal,location,notes).first();
     for(const p of chosen) await env.DB.prepare('INSERT INTO order_items(order_id,product_id,product_name,unit_price,quantity,line_total) VALUES(?,NULL,?,?,?,?)').bind(order.id,p.name,p.price,p.quantity,p.lineTotal).run();
-    const origin=new URL(request.url).origin,lines=['Hello HBWellness! I would like to confirm this order.','','Order: '+orderNo,'Customer: '+name,'Phone: '+phone,'Email: '+email,'Delivery location: '+location,'',...chosen.map(p=>p.name+' × '+p.quantity+' — ZMW '+p.lineTotal.toFixed(2)+'\\n'+origin+'/product/'+encodeURIComponent(p.slug)),'','Subtotal: ZMW '+subtotal.toFixed(2),'Delivery: Please confirm with me','','Please let me know the next steps.'];
-    return json({ok:true,orderNumber:orderNo,whatsappUrl:'https://wa.me/260971764384?text='+encodeURIComponent(lines.join('\\n'))});
+    const origin=new URL(request.url).origin,lines=['Hello HBWellness! I would like to confirm this order.','','Order: '+orderNo,'Customer: '+name,'Phone: '+phone,'Email: '+email,'Delivery location: '+location,'',...chosen.map(p=>p.name+' × '+p.quantity+' — ZMW '+p.lineTotal.toFixed(2)+'\n'+origin+'/product/'+encodeURIComponent(p.slug)),'','Subtotal: ZMW '+subtotal.toFixed(2),'Delivery: Please confirm with me','','Please let me know the next steps.'];
+    return json({ok:true,orderNumber:orderNo,whatsappUrl:'https://wa.me/260971764384?text='+encodeURIComponent(lines.join('\n'))});
   } catch { return json({error:'We could not save the order. Please try again.'},500); }
 }

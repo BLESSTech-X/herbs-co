@@ -21,3 +21,7 @@
 .social-links{font-size:11px;color:var(--pine)}
 .contact-details{font-size:11px;color:#ffffffc7}
 @media(max-width:620px){.owner-section{grid-template-columns:1fr;padding:45px 24px;gap:22px}.owner-photo img{max-height:300px}.gallery-section{padding:50px 18px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery-grid img{height:165px}.faq-section{padding:50px 22px}}
+
+/* Discreet owner access in the public footer */
+.owner-access{width:25px;height:25px;display:inline-grid;place-items:center;border:1px solid #dfe4dc;border-radius:50%;font:700 8px 'DM Sans',sans-serif;letter-spacing:-.04em;color:#9ba69d;background:#fff;opacity:.72;transition:.2s}
+.owner-access:hover{opacity:1;border-color:#c6a16a;color:#123c31}

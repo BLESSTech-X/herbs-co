@@ -53,5 +53,11 @@
   "footer": {
     "message": "Thoughtful products. Personal service.",
     "copyright_name": "HBWellness"
+  },
+  "call_to_action": {
+    "eyebrow": "NEED A HAND?",
+    "heading": "We’re one message away.",
+    "description": "Questions about a product, delivery or your order? Talk to HBWellness.",
+    "button_text": "Chat with us on WhatsApp ↗"
   }
 }

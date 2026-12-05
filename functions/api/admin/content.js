@@ -77,3 +77,24 @@ export async function onRequestPut({request,env}) {
     return json({error:message.includes('does not match') ? 'The content changed elsewhere. Reload it and try again.' : 'Could not save content: ' + message},502);
   }
 }
+
+export async function onRequestPost({request,env}) {
+  if (!await isAdmin(request,env)) return json({error:'Sign in required.'},401);
+  if (!env.GITHUB_CONTENT_TOKEN) return json({error:'Image uploads are not connected yet. Add the GITHUB_CONTENT_TOKEN secret in Cloudflare Pages settings.'},503);
+  let body;
+  try { body = await request.json(); } catch { return json({error:'Invalid upload request.'},400); }
+  const allowed = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
+  const ext = allowed[body?.mime];
+  if (!ext || typeof body.base64 !== 'string' || body.base64.length > 7000000) return json({error:'Choose a JPG, PNG, WebP or GIF image smaller than 5 MB.'},400);
+  const cleanName = String(body.filename || 'image').replace(/\\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,'').slice(0,50) || 'image';
+  const path = 'uploads/' + crypto.randomUUID() + '-' + cleanName + '.' + ext;
+  try {
+    const saved = await github(path,{
+      method:'PUT',
+      body:JSON.stringify({message:'Upload image from HBWellness Command Centre',content:body.base64,branch:'main'})
+    });
+    return json({ok:true,path:'/' + path,url:saved.content?.download_url || null});
+  } catch (error) {
+    return json({error:'Could not upload image: ' + String(error.message || error)},502);
+  }
+}

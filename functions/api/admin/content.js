@@ -89,7 +89,7 @@ export async function onRequestPost({request,env}) {
   const cleanName = String(body.filename || 'image').replace(/\\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,'').slice(0,50) || 'image';
   const path = 'uploads/' + crypto.randomUUID() + '-' + cleanName + '.' + ext;
   try {
-    const saved = await github(path,{
+    const saved = await github(path,env.GITHUB_CONTENT_TOKEN,{
       method:'PUT',
       body:JSON.stringify({message:'Upload image from HBWellness Command Centre',content:body.base64,branch:'main'})
     });

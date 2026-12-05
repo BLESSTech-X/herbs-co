@@ -35,6 +35,18 @@
       "description": "",
       "featured": true,
       "active": true
+    },
+    {
+      "name": "Herbs",
+      "slug": "herbs",
+      "category": "Herbs",
+      "price": 350,
+      "stock_quantity": 2000,
+      "image": "/uploads/53087393-484e-4a29-9854-1eb2021dc60f-1000339675.jpg",
+      "short_description": "WELLNESS THAT PAYS",
+      "description": "",
+      "featured": true,
+      "active": true
     }
   ]
 }

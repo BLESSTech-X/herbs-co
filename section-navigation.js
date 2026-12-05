@@ -4,7 +4,7 @@ if(!nav)return;
 const links=nav.querySelector('.tracker-links');
 const position=nav.querySelector('.tracker-position');
 const labels={home:'Home',shop:'Shop','why':'Our experience',delivery:'How it works',contact:'Contact',gallery:'Gallery',owner:'A personal welcome',faq:'FAQs'};
-const order=['home','shop','why','gallery','owner','delivery','faq','contact'];
+const order=['home','shop','why','owner','gallery','delivery','faq','contact'];
 const core=['home','shop','why','delivery','contact'];
 let active='home';
 function refresh(){
@@ -13,9 +13,10 @@ function refresh(){
   let id=section.id;
   if(!id){id=section.classList.contains('gallery-section')?'gallery':section.classList.contains('owner-section')?'owner':'faq';section.id=id}
   if(!links.querySelector('[data-section-link="'+id+'"]')){
-   const a=document.createElement('a');a.href='#'+id;a.dataset.sectionLink=id;a.textContent=labels[id];links.insertBefore(a,links.querySelector('[data-section-link="delivery"]')||null)
+   const a=document.createElement('a');a.href='#'+id;a.dataset.sectionLink=id;a.textContent=labels[id];links.append(a)
   }
  });
+ order.forEach(id=>{const link=links.querySelector('[data-section-link="'+id+'"]');if(link)links.append(link)});
  const present=order.filter(id=>document.getElementById(id));
  const currentIndex=Math.max(0,present.indexOf(active));
  position.textContent=String(currentIndex+1).padStart(2,'0')+' / '+String(present.length).padStart(2,'0');

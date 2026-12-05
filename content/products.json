@@ -11,6 +11,18 @@
       "description": "",
       "featured": true,
       "active": true
+    },
+    {
+      "name": "Bella Vitta",
+      "slug": "bella-vitta",
+      "category": "Perfume",
+      "price": 200,
+      "stock_quantity": 2000,
+      "image": "/uploads/88e16bf5-6906-486e-a623-cc5ede691629-1000339777.jpg",
+      "short_description": "Quality",
+      "description": "",
+      "featured": true,
+      "active": true
     }
   ]
 }

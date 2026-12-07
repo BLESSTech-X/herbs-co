@@ -47,6 +47,18 @@
       "description": "",
       "featured": true,
       "active": true
+    },
+    {
+      "name": "Perfume",
+      "slug": "perfume",
+      "category": "perfume",
+      "price": 350,
+      "stock_quantity": 2000,
+      "image": "/uploads/6032cd4b-576e-42af-8cac-d3867fbb7a35-whatsapp-image-2026-12-05-at-05-51-1.jpg",
+      "short_description": "Luxury scents",
+      "description": "LONG LASTING OIL BASED",
+      "featured": true,
+      "active": true
     }
   ]
 }

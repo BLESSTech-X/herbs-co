@@ -1,4 +1,4 @@
-import {json,isAdmin} from '../../../_lib.js';
+import {json,isAdmin} from '../../_lib.js';
 
 const ITERATIONS=310000;
 const enc=new TextEncoder();

@@ -2,7 +2,7 @@
 ALTER TABLE orders ADD COLUMN payment_method TEXT NOT NULL DEFAULT 'Airtel Money';
 ALTER TABLE orders ADD COLUMN payment_reference TEXT NOT NULL DEFAULT '';
 ALTER TABLE orders ADD COLUMN payment_status TEXT NOT NULL DEFAULT 'unpaid';
-ALTER TABLE orders ADD COLUMN delivery_fee REAL NOT NULL DEFAULT 0;
+ALTER TABLE orders ADD COLUMN delivery_fee REAL;
 ALTER TABLE orders ADD COLUMN delivery_status TEXT NOT NULL DEFAULT 'not_scheduled';
 ALTER TABLE orders ADD COLUMN tracking_reference TEXT NOT NULL DEFAULT '';
 ALTER TABLE orders ADD COLUMN payment_confirmed_at TEXT;

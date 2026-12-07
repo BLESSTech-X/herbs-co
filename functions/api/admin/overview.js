@@ -6,7 +6,7 @@ export async function onRequestGet({request,env}){
   const [orders,customers,revenue,pending,recent,unpaid,delivered]=await Promise.all([
    env.DB.prepare('SELECT COUNT(*) AS total FROM orders').first(),
    env.DB.prepare('SELECT COUNT(*) AS total FROM customers').first(),
-   env.DB.prepare("SELECT COALESCE(SUM(subtotal+delivery_fee),0) AS total FROM orders WHERE status!='cancelled' AND payment_status='paid'").first(),
+   env.DB.prepare("SELECT COALESCE(SUM(subtotal+COALESCE(delivery_fee,0)),0) AS total FROM orders WHERE status!='cancelled' AND payment_status='paid'").first(),
    env.DB.prepare("SELECT COUNT(*) AS total FROM orders WHERE status IN ('pending','confirmed','processing')").first(),
    env.DB.prepare("SELECT o.id,o.order_number,o.subtotal,o.delivery_fee,o.status,o.payment_status,o.created_at,c.full_name,c.phone,(SELECT group_concat(oi.product_name||' x '||oi.quantity, ', ') FROM order_items oi WHERE oi.order_id=o.id) AS items FROM orders o JOIN customers c ON c.id=o.customer_id ORDER BY o.created_at DESC LIMIT 8").all(),
    env.DB.prepare("SELECT COUNT(*) AS total FROM orders WHERE payment_status IN ('unpaid','pending_verification') AND status!='cancelled'").first(),

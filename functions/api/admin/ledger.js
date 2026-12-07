@@ -19,7 +19,7 @@ export async function onRequestPost({request,env}) {
  const denied=await guard(request,env);if(denied)return denied;
  let b;try{b=await request.json()}catch{return json({error:'Invalid request body.'},400)}
  const fullName=clean(b.customerName,120),product=clean(b.productName,160),phone=clean(b.phone,40),email=clean(b.email,160),notes=clean(b.notes,1000),quantity=Number(b.quantity),unit=moneyCents(b.unitPrice),paid=moneyCents(b.amountPaid??0),date=clean(b.saleDate,10)||today();
- if(!fullName||!product||!Number.isInteger(quantity)||quantity<1||quantity>100000||unit===null||paid===null||!/^d{4}-d{2}-d{2}$/.test(date))return json({error:'Enter a customer, product, valid price, quantity and date. Amount paid may be zero.'},400);
+ if(!fullName||!product||!Number.isInteger(quantity)||quantity<1||quantity>100000||unit===null||paid===null||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date))return json({error:'Enter a customer, product, valid price, quantity and date. Amount paid may be zero.'},400);
  const total=unit*quantity;if(!Number.isSafeInteger(total)||paid>total)return json({error:'Amount paid cannot exceed the sale total.'},400);
  const saleId=makeId(),saleNo=saleNumber();
  try{
@@ -28,8 +28,7 @@ export async function onRequestPost({request,env}) {
   const statements=[];
   if(customer)statements.push(env.DB.prepare(`UPDATE ledger_customers SET full_name=?,email=?,updated_at=datetime('now') WHERE id=?`).bind(fullName,email,customerId));
   else statements.push(env.DB.prepare(`INSERT INTO ledger_customers(id,full_name,phone,email) VALUES(?,?,?,?)`).bind(customerId,fullName,phone,email));
-  statements.push(env.DB.prepare(`INSERT INTO ledger_sales(id,sale_number,customer_id,product_name,unit_price_cents,quantity,total_cents,sale_date,notes) VALUES(?,?,?,?,?,?,?,?,?)`).bind(saleId,saleNo,customerId,product,unit,quantity,total,date,notes),
-   );
+  statements.push(env.DB.prepare(`INSERT INTO ledger_sales(id,sale_number,customer_id,product_name,unit_price_cents,quantity,total_cents,sale_date,notes) VALUES(?,?,?,?,?,?,?,?,?)`).bind(saleId,saleNo,customerId,product,unit,quantity,total,date,notes));
   if(paid>0)statements.push(env.DB.prepare(`INSERT INTO ledger_payments(id,sale_id,amount_cents,payment_method,payment_date,notes) VALUES(?,?,?,?,?,?)`).bind(makeId(),saleId,paid,clean(b.paymentMethod,40)||'Cash',date,'Initial payment'));
   await env.DB.batch(statements);
   return json({ok:true,saleId,saleNumber:saleNo,totalCents:total,paidCents:paid,outstandingCents:total-paid},201);

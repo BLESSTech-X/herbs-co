@@ -35,6 +35,18 @@
       "description": "",
       "featured": true,
       "active": true
+    },
+    {
+      "name": "Phytobalm",
+      "slug": "phytobalm",
+      "category": "Supplement",
+      "price": 500,
+      "stock_quantity": 200,
+      "image": "/uploads/92d01b6a-4fa6-4a6b-aa5a-a0653da98563-img-20261204-wa0028.jpg",
+      "short_description": "For pain relief",
+      "description": "",
+      "featured": true,
+      "active": true
     }
   ]
 }

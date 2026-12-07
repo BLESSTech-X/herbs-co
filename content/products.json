@@ -47,6 +47,18 @@
       "description": "",
       "featured": true,
       "active": true
+    },
+    {
+      "name": "Bjfgjjjh",
+      "slug": "bjfgjjjh",
+      "category": "Perfume",
+      "price": 222,
+      "stock_quantity": 2000,
+      "image": "/uploads/f476ec09-6740-460c-831d-36df9d56d80e-hbwellness-product.jpg",
+      "short_description": "Bjjghh",
+      "description": "",
+      "featured": true,
+      "active": true
     }
   ]
 }

@@ -48,7 +48,9 @@
     "heading": "Your order, made easy.",
     "description": "Shop online. We’ll help you complete your order personally.",
     "areas": "Zambia",
-    "policy": "Delivery arrangements and charges are confirmed with you after your order."
+    "policy": "Delivery charges and availability are confirmed with you before payment.",
+    "default_fee": 0,
+    "free_delivery_threshold": 0
   },
   "footer": {
     "message": "WELLNESS THAT PAYS",
@@ -59,5 +61,25 @@
     "heading": "We’re one message away.",
     "description": "Questions about a product, delivery or your order? Talk to HBWellness.",
     "button_text": "Chat with us on WhatsApp ↗"
+  },
+  "payments": {
+    "airtel_money": {
+      "enabled": true,
+      "number": "",
+      "account_name": ""
+    },
+    "mtn_momo": {
+      "enabled": true,
+      "number": "",
+      "account_name": ""
+    },
+    "bank_transfer": {
+      "enabled": true,
+      "bank_name": "",
+      "account_name": "",
+      "account_number": "",
+      "branch": ""
+    },
+    "instructions": "Please pay only after HBWellness confirms your order and delivery charge. Send your payment confirmation on WhatsApp."
   }
 }

@@ -1,18 +1,6 @@
 {
   "products": [
     {
-      "name": "Bella Vitta Perfume",
-      "slug": "bella-vitta-perfume",
-      "category": "Perfume",
-      "price": 200,
-      "stock_quantity": 2000,
-      "image": "/uploads/374aba49-4730-4028-acb1-757b9c769770-1000339771.jpg",
-      "short_description": "Premium Quality",
-      "description": "",
-      "featured": true,
-      "active": true
-    },
-    {
       "name": "Herbs",
       "slug": "herbs",
       "category": "Herbs",

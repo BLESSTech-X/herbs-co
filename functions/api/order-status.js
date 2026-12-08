@@ -11,7 +11,7 @@ export async function onRequestPost({request,env}) {
   try{const asset=await env.ASSETS.fetch(new URL('/content/products.json',request.url));if(asset.ok)catalogue=await asset.json()}catch{}
   const normalizeName=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const imageByName=new Map((Array.isArray(catalogue.products)?catalogue.products:[]).filter(p=>p&&p.name).map(p=>[normalizeName(p.name),(p.image||p.gallery_images?.[0])?new URL(p.image||p.gallery_images[0],new URL(request.url).origin).href:'']));
-  const phoneExpr="replace(replace(replace(replace(replace(replace(replace(replace(c.phone,'+',''),' ',''),'-',''),'(',''),')',''),'.',''),'/',''),'\\\\','')";
+  const phoneExpr="replace(replace(replace(replace(replace(replace(replace(replace(c.phone,'+',''),' ',''),'-',''),'(',''),')',''),'.',''),'/','')";
   const placeholders=phones.map(()=>'?').join(',');
   const result=await env.DB.prepare(`SELECT o.id,o.order_number,o.status,o.payment_status,o.delivery_status,o.created_at,c.phone FROM orders o JOIN customers c ON c.id=o.customer_id WHERE ${phoneExpr} IN (${placeholders}) ORDER BY o.created_at DESC LIMIT 20`).bind(...phones).all();
   const orders=[];

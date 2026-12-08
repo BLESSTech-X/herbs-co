@@ -17,3 +17,14 @@ export async function onRequestPatch({request,env}){
  if(!r.meta?.changes)return json({error:'Review not found.'},404);
  return json({ok:true});
 }
+
+export async function onRequestDelete({request,env}){
+ if(!await isAdmin(request,env))return json({error:'Sign in required.'},401);
+ if(!env.DB)return json({error:'Review database is not connected.'},503);
+ let b;try{b=await request.json()}catch{return json({error:'Invalid request.'},400)}
+ const id=Number(b.id);
+ if(!Number.isInteger(id)||id<1)return json({error:'Choose a valid review.'},400);
+ const r=await env.DB.prepare('DELETE FROM customer_reviews WHERE id=?').bind(id).run();
+ if(!r.meta?.changes)return json({error:'Review not found.'},404);
+ return json({ok:true});
+}

@@ -1,3 +1,15 @@
 {
-  "testimonials": []
+  "testimonials": [
+    {
+      "title": "Acne Infection",
+      "customer_name": "Mapalo",
+      "story": "I suffered for over 3 years with severe acne \nBut when I stared using HBWellness products and herbs my story changed",
+      "timeframe": "After 4 weeks",
+      "before_image": "/uploads/eab4e02c-47e7-407b-b240-8b6d8aaec6f2-1000341992.jpg",
+      "before_caption": "",
+      "after_image": "/uploads/92869484-bc73-4a48-b944-ac53cf398c5e-1000343634.jpg",
+      "after_caption": "",
+      "active": true
+    }
+  ]
 }

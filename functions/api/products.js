@@ -12,6 +12,7 @@ export async function onRequestGet({request,env}) {
         id: String(p.slug), slug: String(p.slug), name: String(p.name),
         category: String(p.category || 'General'),
         description: String(p.description || ''), short_description: String(p.short_description || ''),
+        gallery_images: (Array.isArray(p.gallery_images)?p.gallery_images:[]).filter(Boolean).map(x=>new URL(x, new URL(request.url).origin).href),
         price: Number(p.price || 0), image_url: p.image ? new URL(p.image, new URL(request.url).origin).href : '',
         stock_quantity: Math.max(0, Number(p.stock_quantity || 0)), featured: !!p.featured
       }))

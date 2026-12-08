@@ -59,6 +59,18 @@
       "description": "",
       "featured": true,
       "active": true
+    },
+    {
+      "name": "Tissue oil and hand lotion",
+      "slug": "tissue-oil-and-hand-lotion",
+      "category": "Skin care",
+      "price": 200,
+      "stock_quantity": 200,
+      "image": "/uploads/0909dc7f-5347-4d0a-b6a1-2e7cac1ab7ce-img-20261204-wa0017.jpg",
+      "short_description": "Skin care",
+      "description": "Rich in vitamin E, moisturizer and fragrance",
+      "featured": true,
+      "active": true
     }
   ]
 }

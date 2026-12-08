@@ -198,3 +198,43 @@ body #product-grid .product-card .product-share .share-facebook span,body #produ
 
 /* Ensure the rating selector matches the exact left-to-right stars shown on published reviews. */
 .hb-review .hb-review-stars{color:#c39242!important;letter-spacing:2px!important;font-size:18px!important;white-space:nowrap}
+
+
+/* Final homepage layout correction: compact sharing and edge-aligned fixed navigation. */
+html,body{max-width:100%;overflow-x:clip}
+body .section-tracker{
+  left:0!important;right:0!important;width:100%!important;max-width:100vw!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  padding-left:6vw!important;padding-right:6vw!important;
+}
+body .section-tracker .tracker-links{
+  flex:1 1 auto!important;min-width:0!important;max-width:100%!important;
+  justify-content:space-between!important;gap:clamp(5px,1.2vw,14px)!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+}
+body .section-tracker .tracker-links a{flex:0 0 auto!important}
+body #product-grid .product-card .product-share{display:flex!important;align-items:center!important;gap:5px!important}
+body #product-grid .product-card .product-share .share-facebook,
+body #product-grid .product-card .product-share .share-whatsapp{
+  width:28px!important;min-width:28px!important;height:28px!important;
+  padding:0!important;border-radius:6px!important;
+}
+body #product-grid .product-card .product-share .share-facebook svg,
+body #product-grid .product-card .product-share .share-whatsapp svg{
+  width:14px!important;height:14px!important;
+}
+@media(max-width:900px){
+  body .section-tracker{padding-left:14px!important;padding-right:14px!important}
+  body .section-tracker .tracker-links{justify-content:flex-start!important;gap:8px!important}
+}
+@media(max-width:620px){
+  body .section-tracker{
+    width:100%!important;max-width:100vw!important;
+    padding-left:14px!important;padding-right:14px!important;
+  }
+  body .section-tracker .tracker-links{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    justify-content:flex-start!important;gap:7px!important;
+  }
+  body .section-tracker .tracker-links a{padding-left:10px!important;padding-right:10px!important}
+}

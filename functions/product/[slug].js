@@ -8,7 +8,7 @@ export async function onRequestGet({params,request,env}) {
   const origin=new URL(request.url).origin;
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const imageUrl=v=>{try{return new URL(String(v||''),origin).href}catch{return origin+'/hbwellness-share.jpg'}};
-  const title=esc(p.name+' | HBWellness'),rawDesc=String(p.description||p.short_description||'Shop at HBWellness'),desc=esc(p.short_description||rawDesc.slice(0,220)),image=imageUrl(p.image),url=origin+'/product/'+encodeURIComponent(p.slug);
+  const title=esc(p.name+' | HBWellness'),rawDesc=String(p.description||p.short_description||'Shop at HBWellness'),desc=esc(p.short_description||rawDesc.slice(0,220)),image=p.image?imageUrl(p.image):origin+'/hbwellness-share.jpg',url=origin+'/product/'+encodeURIComponent(p.slug);
   const gallery=[...new Set([p.image,...(Array.isArray(p.gallery_images)?p.gallery_images:[])].filter(Boolean))].map(imageUrl);
   const schema=JSON.stringify({"@context":"https://schema.org/","@type":"Product",name:String(p.name),description:rawDesc,image:gallery,sku:String(p.slug),brand:{"@type":"Brand",name:'HBWellness'},offers:{"@type":"Offer",url,price:Number(p.price||0).toFixed(2),priceCurrency:'ZMW',availability:Number(p.stock_quantity||0)>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',itemCondition:'https://schema.org/NewCondition'}}).replace(/</g,'\\u003c');
   const wa='https://wa.me/260971764384?text='+encodeURIComponent('Hello HBWellness, I would like to order '+p.name+'.');

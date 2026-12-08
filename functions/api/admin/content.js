@@ -4,7 +4,8 @@ const FILES = {
   products: 'content/products.json',
   settings: 'content/site-settings.json',
   gallery: 'content/gallery.json',
-  faqs: 'content/faqs.json'
+  faqs: 'content/faqs.json',
+  testimonials: 'content/testimonials.json'
 };
 const API = 'https://api.github.com/repos/BLESSTech-X/herbs-co/contents/';
 function encodeBase64(value) {
@@ -68,6 +69,7 @@ export async function onRequestPut({request,env}) {
     if (body.file === 'settings' && typeof parsed.business_name !== 'string') return json({error:'Business settings are incomplete.'},400);
     if (body.file === 'gallery' && !Array.isArray(parsed.images)) return json({error:'Gallery must contain an images list.'},400);
     if (body.file === 'faqs' && !Array.isArray(parsed.faqs)) return json({error:'FAQs must contain a questions list.'},400);
+    if (body.file === 'testimonials' && !Array.isArray(parsed.testimonials)) return json({error:'Testimonials must contain a testimonials list.'},400);
     const saved = await github(path,env.GITHUB_CONTENT_TOKEN,{
       method:'PUT',
       body:JSON.stringify({

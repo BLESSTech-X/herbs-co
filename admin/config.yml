@@ -31,6 +31,7 @@ collections:
               - { label: "Price (ZMW)", name: "price", widget: "number", value_type: "float", min: 0 }
               - { label: "Stock quantity", name: "stock_quantity", widget: "number", value_type: "int", min: 0 }
               - { label: "Product image", name: "image", widget: "image", required: false }
+              - { label: "Additional product gallery photos", name: "gallery_images", widget: "list", required: false, field: { label: "Gallery photo", name: "image", widget: "image" } }
               - { label: "Short description", name: "short_description", widget: "text" }
               - { label: "Full description", name: "description", widget: "text" }
               - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false }
@@ -159,3 +160,26 @@ collections:
               - { label: "Question", name: "question", widget: "string" }
               - { label: "Answer", name: "answer", widget: "text" }
               - { label: "Published", name: "active", widget: "boolean", default: true }
+
+  - name: "testimonials"
+    label: "Customer stories"
+    files:
+      - name: "testimonials"
+        label: "Customer testimonials"
+        file: "content/testimonials.json"
+        format: "json"
+        fields:
+          - label: "Testimonials"
+            name: "testimonials"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.customer_name}}"
+            fields:
+              - { label: "Story title", name: "title", widget: "string" }
+              - { label: "Customer display name", name: "customer_name", widget: "string" }
+              - { label: "Story", name: "story", widget: "text" }
+              - { label: "Before photo", name: "before_image", widget: "image", required: false }
+              - { label: "Before photo caption", name: "before_caption", widget: "string", required: false }
+              - { label: "After photo", name: "after_image", widget: "image", required: false }
+              - { label: "After photo caption", name: "after_caption", widget: "string", required: false }
+              - { label: "Date / timeframe", name: "timeframe", widget: "string", required: false }
+              - { label: "Publish story", name: "active", widget: "boolean", default: false }

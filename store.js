@@ -19,6 +19,82 @@ function configurePayment(){renderCheckoutSummary();const select=$('payment-meth
 async function submit(e){e.preventDefault();const form=e.currentTarget;if(!form||!cart.length)return;let f=new FormData(form),payload={customer:{name:String(f.get('name')||'').trim(),phone:String(f.get('phone')||'').trim(),email:String(f.get('email')||'').trim(),location:String(f.get('location')||'').trim()},notes:String(f.get('notes')||'').trim(),paymentMethod:String(f.get('paymentMethod')||'Airtel Money'),paymentReference:String(f.get('paymentReference')||'').trim(),items:cart.map(x=>({product_id:x.slug||x.id,quantity:x.quantity}))},btn=$('place-order'),err=$('checkout-error');err.textContent='';btn.disabled=true;btn.textContent='Saving your order…';try{let r=await fetch('/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)}),d=await r.json();if(!r.ok)throw Error(d.error||'Could not save order.');cart=[];save();form.reset();configurePayment();$('checkout-modal').classList.remove('open');if(d.whatsappUrl){window.location.assign(d.whatsappUrl)}else{alert('Your order '+d.orderNumber+' was saved. Please contact HBWellness on WhatsApp to confirm payment and delivery.')}}catch(x){err.textContent=x.message;btn.disabled=false;btn.textContent='Save order & view payment instructions'}}
 async function init(){ $('year').textContent=new Date().getFullYear();try{const s=await fetch('/content/site-settings.json');if(s.ok)storeSettings=await s.json()}catch{}const menu=$('menu-toggle'),headerNav=$('header-nav');if(menu&&headerNav){const closeMenu=()=>{headerNav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')};menu.onclick=()=>{const opening=!headerNav.classList.contains('open');headerNav.classList.toggle('open',opening);menu.setAttribute('aria-expanded',String(opening));menu.setAttribute('aria-label',opening?'Close menu':'Open menu')};headerNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});window.addEventListener('resize',()=>{if(window.innerWidth>900)closeMenu()})}
 const wa=(storeSettings.contact?.whatsapp||fallbackWhatsApp).replace(/\D/g,'');$('contact-wa').href='https://wa.me/'+wa+'?text='+encodeURIComponent('Hello HBWellness, I have a question about your products.');$('cart-open').onclick=openCart;$('cart-close').onclick=closeCart;$('drawer-backdrop').onclick=closeCart;$('checkout-open').onclick=()=>{if(!cart.length)return;closeCart();configurePayment();$('checkout-modal').classList.add('open')};$('checkout-close').onclick=()=>$('checkout-modal').classList.remove('open');$('checkout-modal').onclick=e=>{if(e.target.id==='checkout-modal')e.currentTarget.classList.remove('open')};$('checkout-form').onsubmit=submit;$('search').oninput=render;$('category-filter').onchange=()=>{activeCategory='';render();document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',!b.dataset.category))};$('category-chips').onclick=e=>{let b=e.target.closest('[data-category]');if(!b)return;activeCategory=b.dataset.category;$('category-filter').value='';categories();render()};$('product-grid').onclick=e=>{let b=e.target.closest('[data-order]');if(b){add(b.dataset.order);closeCart();configurePayment();$('checkout-modal').classList.add('open')}};$('cart-items').onclick=e=>{let b=e.target.closest('[data-qty]');if(!b)return;let x=cart.find(i=>String(i.id)===b.dataset.qty);if(x){x.quantity+=Number(b.dataset.delta);if(x.quantity<=0)cart=cart.filter(i=>i!==x);save()}};try{let r=await fetch('/api/products'),d=await r.json();products=d.products||[];categories();render();const wanted=new URLSearchParams(location.search).get('order');if(wanted){const match=products.find(p=>p.slug===wanted);if(match){cart=[{id:match.id,name:match.name,slug:match.slug,price:Number(match.price),image_url:match.image_url||'',quantity:1}];save();configurePayment();$('checkout-modal').classList.add('open')}}}catch(error){console.error('HBWellness product loading failed:',error);$('product-grid').innerHTML='<div class="empty-products"><strong>Products could not load right now.</strong><p>Please refresh the page or contact HBWellness for assistance.</p></div>'}renderCart()}
-async function loadStoriesAndReviews(){const storyHost=$('testimonial-list');if(storyHost){try{const r=await fetch('/content/testimonials.json'),d=r.ok?await r.json():{testimonials:[]},rows=(d.testimonials||[]).filter(x=>x&&x.active!==false);storyHost.innerHTML=rows.length?rows.map(t=>'<article class="hb-testimonial"><p class="eyebrow">'+esc(t.timeframe||'CUSTOMER STORY')+'</p><h3>'+esc(t.title||'Customer experience')+'</h3><p>'+esc(t.story||'')+'</p><strong>'+esc(t.customer_name||'HBWellness customer')+'</strong><div class="hb-before-after">'+(t.before_image?'<figure><img loading="lazy" src="'+esc(t.before_image)+'" alt="Before photo"><figcaption>'+esc(t.before_caption||'Before')+'</figcaption></figure>':'')+(t.after_image?'<figure><img loading="lazy" src="'+esc(t.after_image)+'" alt="After photo"><figcaption>'+esc(t.after_caption||'After')+'</figcaption></figure>':'')+'</div></article>').join(''):'<p class="empty-products">Customer stories will appear here soon.</p>'}catch(error){console.error('HBWellness testimonials loading failed:',error);storyHost.innerHTML='<p class="empty-products">Customer stories are temporarily unavailable. Please refresh shortly.</p>'}}const host=$('review-list');if(host){try{const r=await fetch('/api/reviews'),d=await r.json(),rows=d.reviews||[];$('review-summary').innerHTML='<strong>'+Number(d.average||0).toFixed(1)+'/5</strong><span>'+Number(d.count||0)+' customer reviews</span>';host.innerHTML=rows.length?rows.map(v=>'<article class="hb-review"><div class="hb-review-stars">'+('★'.repeat(v.rating))+('☆'.repeat(5-v.rating))+'</div><p>'+esc(v.feedback)+'</p><strong>'+esc(v.display_name||'Customer')+'</strong><small>'+esc(v.created_at||'')+'</small></article>').join(''):'<p class="empty-products">Be the first to share a review.</p>'}catch(error){console.error('HBWellness reviews loading failed:',error);$('review-summary').textContent='Reviews are temporarily unavailable.';host.innerHTML='<p class="empty-products">Reviews could not load right now. Please refresh shortly.</p>'}}}
-document.addEventListener('DOMContentLoaded',()=>{init();loadStoriesAndReviews();const form=$('review-form');if(form){const ratingPreview=$('review-rating-preview');const ratingInputs=[...form.querySelectorAll('input[name="rating"]')];const updateRatingPreview=()=>{const selected=Number(form.querySelector('input[name="rating"]:checked')?.value||0);ratingInputs.forEach(input=>input.closest('label')?.classList.toggle('is-selected',Number(input.value)<=selected));if(ratingPreview)ratingPreview.textContent=selected?selected+' out of 5 stars — '+('★'.repeat(selected))+('☆'.repeat(5-selected)):'Select a rating (1–5 stars)'};ratingInputs.forEach(input=>input.addEventListener('change',updateRatingPreview));form.addEventListener('reset',()=>requestAnimationFrame(updateRatingPreview));updateRatingPreview();form.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(form),btn=form.querySelector('[type=submit]'),msg=$('review-message');btn.disabled=true;btn.textContent='Submitting…';msg.textContent='';try{const r=await fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({customer_name:f.get('customerName'),rating:Number(f.get('rating')),feedback:f.get('feedback'),display_name_consent:f.get('displayName')==='on'})}),d=await r.json();if(!r.ok)throw Error(d.error||'Could not submit review.');form.reset();msg.textContent='Thank you. Your review has been received and is now live on HBWellness.'}catch(x){msg.textContent=x.message}finally{btn.disabled=false;btn.textContent='Submit review'}})});document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy-product]');if(!b)return;const link=location.origin+'/product/'+encodeURIComponent(b.dataset.copyProduct);try{await navigator.clipboard.writeText(link);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)}catch{prompt('Copy product link',link)}})});
+async function loadStoriesAndReviews(){
+  const storyHost=$('testimonial-list');
+  if(storyHost){
+    try{
+      const response=await fetch('/content/testimonials.json');
+      if(!response.ok)throw new Error('Testimonials request returned '+response.status);
+      const data=await response.json();
+      const rows=(data.testimonials||[]).filter(item=>item&&item.active!==false);
+      storyHost.innerHTML=rows.length?rows.map(t=>'<article class="hb-testimonial"><p class="eyebrow">'+esc(t.timeframe||'CUSTOMER STORY')+'</p><h3>'+esc(t.title||'Customer experience')+'</h3><p>'+esc(t.story||'')+'</p><strong>'+esc(t.customer_name||'HBWellness customer')+'</strong><div class="hb-before-after">'+(t.before_image?'<figure><img loading="lazy" src="'+esc(t.before_image)+'" alt="Before photo"><figcaption>'+esc(t.before_caption||'Before')+'</figcaption></figure>':'')+(t.after_image?'<figure><img loading="lazy" src="'+esc(t.after_image)+'" alt="After photo"><figcaption>'+esc(t.after_caption||'After')+'</figcaption></figure>':'')+'</div></article>').join(''):'<p class="empty-products">Customer stories will appear here soon.</p>';
+    }catch(error){
+      console.error('HBWellness testimonials loading failed:',error);
+      storyHost.innerHTML='<p class="empty-products">Customer stories are temporarily unavailable. Please refresh shortly.</p>';
+    }
+  }
+  const host=$('review-list');
+  if(host){
+    try{
+      const response=await fetch('/api/reviews');
+      if(!response.ok)throw new Error('Reviews request returned '+response.status);
+      const data=await response.json();
+      const rows=data.reviews||[];
+      $('review-summary').innerHTML='<strong>'+Number(data.average||0).toFixed(1)+'/5</strong><span>'+Number(data.count||0)+' customer reviews</span>';
+      host.innerHTML=rows.length?rows.map(v=>'<article class="hb-review"><div class="hb-review-stars">'+('★'.repeat(v.rating))+('☆'.repeat(5-v.rating))+'</div><p>'+esc(v.feedback)+'</p><strong>'+esc(v.display_name||'Customer')+'</strong><small>'+esc(v.created_at||'')+'</small></article>').join(''):'<p class="empty-products">Be the first to share a review.</p>';
+    }catch(error){
+      console.error('HBWellness reviews loading failed:',error);
+      $('review-summary').textContent='Reviews are temporarily unavailable.';
+      host.innerHTML='<p class="empty-products">Reviews could not load right now. Please refresh shortly.</p>';
+    }
+  }
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  init();
+  loadStoriesAndReviews();
+  const form=$('review-form');
+  if(!form)return;
+  const ratingPreview=$('review-rating-preview');
+  const ratingInputs=[...form.querySelectorAll('input[name="rating"]')];
+  const updateRatingPreview=()=>{
+    const selected=Number(form.querySelector('input[name="rating"]:checked')?.value||0);
+    ratingInputs.forEach(input=>input.closest('label')?.classList.toggle('is-selected',Number(input.value)<=selected));
+    if(ratingPreview)ratingPreview.textContent=selected?selected+' out of 5 stars — '+('★'.repeat(selected))+('☆'.repeat(5-selected)):'Select a rating (1–5 stars)';
+  };
+  ratingInputs.forEach(input=>input.addEventListener('change',updateRatingPreview));
+  form.addEventListener('reset',()=>requestAnimationFrame(updateRatingPreview));
+  updateRatingPreview();
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const data=new FormData(form),button=form.querySelector('[type=submit]'),message=$('review-message');
+    button.disabled=true;
+    button.textContent='Submitting…';
+    message.textContent='';
+    try{
+      const response=await fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({customer_name:data.get('customerName'),rating:Number(data.get('rating')),feedback:data.get('feedback'),display_name_consent:data.get('displayName')==='on'})});
+      const result=await response.json();
+      if(!response.ok)throw new Error(result.error||'Could not submit review.');
+      form.reset();
+      message.textContent='Thank you. Your review has been received and is now live on HBWellness.';
+      await loadStoriesAndReviews();
+    }catch(error){
+      message.textContent=error.message||'Could not submit review.';
+    }finally{
+      button.disabled=false;
+      button.textContent='Submit review';
+    }
+  });
+});
+document.addEventListener('click',async e=>{
+  const button=e.target.closest('[data-copy-product]');
+  if(!button)return;
+  const link=location.origin+'/product/'+encodeURIComponent(button.dataset.copyProduct);
+  try{
+    await navigator.clipboard.writeText(link);
+    button.textContent='Copied';
+    setTimeout(()=>button.textContent='Copy',1400);
+  }catch{
+    prompt('Copy product link',link);
+  }
+});
 })();

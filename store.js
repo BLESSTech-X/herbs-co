@@ -22,7 +22,8 @@ const wa=(storeSettings.contact?.whatsapp||fallbackWhatsApp).replace(/\D/g,'');$
 function renderExpandableList(host,rows,renderItem,emptyHtml,type){
   const buttonId=type==='testimonial'?'testimonial-see-more':'review-see-more';
   let toggle=document.getElementById(buttonId);
-  if(!toggle){toggle=document.createElement('button');toggle.type='button';toggle.id=buttonId;toggle.className='hb-see-more';toggle.addEventListener('click',()=>{host.dataset.expanded=host.dataset.expanded!=='true'?'true':'false';draw()});host.insertAdjacentElement('afterend',toggle)}
+  if(!toggle){toggle=document.createElement('button');toggle.type='button';toggle.id=buttonId;toggle.className='hb-see-more';host.insertAdjacentElement('afterend',toggle)}
+  toggle.onclick=()=>{host.dataset.expanded=host.dataset.expanded!=='true'?'true':'false';draw()};
   function draw(){
     const expanded=host.dataset.expanded==='true';
     host.innerHTML=rows.length?rows.slice(0,expanded?rows.length:3).map(renderItem).join(''):emptyHtml;

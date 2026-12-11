@@ -60,6 +60,19 @@
       "description": "Rich in vitamin E, moisturizer and fragrance",
       "featured": true,
       "active": true
+    },
+    {
+      "name": "Phytobalm",
+      "slug": "phytobalm",
+      "category": "Skin care",
+      "price": 100,
+      "stock_quantity": 60,
+      "image": "/uploads/f5971ace-029a-449b-9f7a-f8b4394ad19f-img-20251108-wa0002.jpg",
+      "gallery_images": [],
+      "short_description": "Pain relief",
+      "description": "For the relief of pain, coughs, ulcer/sores, sinuses, piles etc \n\nBoth internal and external use",
+      "featured": true,
+      "active": true
     }
   ]
 }

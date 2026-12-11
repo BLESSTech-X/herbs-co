@@ -38,21 +38,6 @@
       "active": true
     },
     {
-      "name": "Phytobalm",
-      "slug": "phytobalm",
-      "category": "Supplement",
-      "price": 100,
-      "stock_quantity": 200,
-      "image": "/uploads/ba9812f5-1362-4ed7-adb0-401c7e7464eb-img-20261204-wa0028.jpg",
-      "gallery_images": [
-        "/uploads/c36c3cde-50f5-4d48-9fe0-e95242a1126d-img-20251108-wa0002.jpg"
-      ],
-      "short_description": "For pain relief",
-      "description": "Fast pain relief, coughs, sinuses, ulcers, sores etc.\n For internal and external use,",
-      "featured": true,
-      "active": true
-    },
-    {
       "name": "Bella Vitta Roll On",
       "slug": "bella-vitta-roll-on",
       "category": "Perfume",

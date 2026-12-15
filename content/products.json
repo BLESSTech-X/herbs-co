@@ -86,6 +86,19 @@
       "description": "Manages body odour, reduces sweating and manages hot flashes in women",
       "featured": true,
       "active": true
+    },
+    {
+      "name": "PhytoC plus",
+      "slug": "phytoc-plus",
+      "category": "Supplement",
+      "price": 500,
+      "stock_quantity": 10,
+      "image": "/uploads/898a6978-bf82-4e89-9f26-850fd60f7d48-img-20261215-wa0050.jpg",
+      "gallery_images": [],
+      "short_description": "Fighting off colds and flu",
+      "description": "It's a comprehensive formula for fighting off colds and flu when they first start.\nIt has the natural herbs which have been demonstrated to boost the body's T-cells that guard against viruses and bacteria, and which boost the immune system. \nIt also contains Vitamin C which has well known properties incrementing infections from getting worse.",
+      "featured": true,
+      "active": true
     }
   ]
 }

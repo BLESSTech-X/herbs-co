@@ -73,6 +73,19 @@
       "description": "For the relief of pain, coughs, ulcer/sores, sinuses, piles etc \n\nBoth internal and external use",
       "featured": true,
       "active": true
+    },
+    {
+      "name": "Skin care",
+      "slug": "skin-care",
+      "category": "Skin care",
+      "price": 250,
+      "stock_quantity": 20,
+      "image": "/uploads/cc4cf5f7-b417-4e74-a04a-55e4d3911150-screenshot-20261215-083404-whatsapp.jpg",
+      "gallery_images": [],
+      "short_description": "Hand and body wash",
+      "description": "Manages body odour, reduces sweating and manages hot flashes in women",
+      "featured": true,
+      "active": true
     }
   ]
 }
